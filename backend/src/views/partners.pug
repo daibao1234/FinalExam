@@ -1,0 +1,94 @@
+extends layouts/main
+
+block topbarActions
+  button#btn-add-partner.btn.btn-primary.btn-sm(type="button") + Thêm đối tác
+  button#btn-add-user.btn.btn-outline.btn-sm(type="button") + Thêm tài khoản
+
+block content
+  .tabs
+    button.tab-btn.active(type="button", data-tab="partners") Danh mục Đối tác
+    button.tab-btn(type="button", data-tab="users") Tài khoản người dùng
+
+  #tab-partners.card
+    .card-header
+      h2.card-title Danh sách Đối tác
+      span#partners-count.cell-sub
+    #partners-table-wrap
+      .state-box
+        .spinner
+        div Đang tải...
+
+  #tab-users.card.hidden
+    .card-header
+      h2.card-title Danh sách Tài khoản
+      span#users-count.cell-sub
+    #users-table-wrap
+      .state-box
+        .spinner
+        div Đang tải...
+
+  //- Modal Tạo/Sửa Đối tác
+  #partner-modal.modal-overlay
+    .modal
+      .modal-header
+        h3#partner-modal-title.modal-title Thêm đối tác mới
+        button.modal-close(type="button", data-close-modal="partner-modal") ×
+      form#partner-form
+        .modal-body
+          input#partner-id(type="hidden")
+          .form-grid
+            .form-group.full
+              label(for="p-companyName") Tên công ty đối tác *
+              input#p-companyName.input(required, placeholder="Công ty TNHH...")
+            .form-group
+              label(for="p-taxCode") Mã số thuế *
+              input#p-taxCode.input(required, placeholder="0316543210")
+            .form-group
+              label(for="p-contactPerson") Người liên hệ *
+              input#p-contactPerson.input(required, placeholder="Họ tên đại diện")
+            .form-group
+              label(for="p-phone") Số điện thoại *
+              input#p-phone.input(required, placeholder="0901234567")
+            .form-group
+              label(for="p-email") Email đối tác *
+              input#p-email.input(type="email", required, placeholder="contact@company.vn")
+            .form-group
+              label(for="p-customerUserId") Tài khoản Khách hàng (CUSTOMER) *
+              select#p-customerUserId.select(required)
+            .form-group
+              label(for="p-assignedStaffId") Nhân viên phụ trách (STAFF) *
+              select#p-assignedStaffId.select(required)
+        .modal-footer
+          button.btn.btn-outline(type="button", data-close-modal="partner-modal") Hủy
+          button#btn-save-partner.btn.btn-primary(type="submit") Lưu đối tác
+
+  //- Modal Tạo/Sửa User
+  #user-modal.modal-overlay
+    .modal
+      .modal-header
+        h3#user-modal-title.modal-title Tạo tài khoản mới
+        button.modal-close(type="button", data-close-modal="user-modal") ×
+      form#user-form
+        .modal-body
+          .form-grid
+            .form-group.full
+              label(for="u-name") Họ và tên *
+              input#u-name.input(required, placeholder="Nguyễn Văn A")
+            .form-group.full
+              label(for="u-email") Email *
+              input#u-email.input(type="email", required, placeholder="user@contractdesk.vn")
+            .form-group
+              label(for="u-password") Mật khẩu (≥ 6 ký tự) *
+              input#u-password.input(type="password", required, minlength="6", placeholder="123456")
+            .form-group
+              label(for="u-role") Vai trò *
+              select#u-role.select(required)
+                option(value="STAFF") STAFF (Nhân viên phụ trách)
+                option(value="CUSTOMER") CUSTOMER (Khách hàng)
+                option(value="ADMIN") ADMIN (Quản trị viên)
+        .modal-footer
+          button.btn.btn-outline(type="button", data-close-modal="user-modal") Hủy
+          button#btn-save-user.btn.btn-primary(type="submit") Tạo tài khoản
+
+block scripts
+  script(src="/js/pages/partners.js")

@@ -1,0 +1,80 @@
+extends layouts/main
+
+block topbarActions
+  a.btn.btn-outline.btn-sm(href="javascript:history.back()") ← Quay lại
+
+block content
+  #detail-root(data-contract-id=contractId)
+    .card
+      .state-box
+        .spinner
+        div Đang tải chi tiết hợp đồng...
+
+  //- Modal Từ chối hợp đồng (ADMIN)
+  #reject-contract-modal.modal-overlay
+    .modal
+      .modal-header
+        h3.modal-title Từ chối hợp đồng
+        button.modal-close(type="button", data-close-modal="reject-contract-modal") ×
+      form#reject-contract-form
+        .modal-body
+          .alert.alert-warning Hợp đồng sẽ được trả về trạng thái <strong>DRAFT</strong> để Nhân viên chỉnh sửa và trình duyệt lại.
+          .form-group
+            label(for="rc-note") Lý do từ chối *
+            textarea#rc-note.textarea(required, placeholder="Nêu rõ điều khoản/thông tin cần chỉnh sửa...")
+        .modal-footer
+          button.btn.btn-outline(type="button", data-close-modal="reject-contract-modal") Hủy
+          button#btn-confirm-reject-contract.btn.btn-danger(type="submit") Xác nhận Từ chối
+
+  //- Modal Tạo Yêu cầu thay đổi (có Auto-save localStorage gắn userId + contractId)
+  #request-modal.modal-overlay
+    .modal
+      .modal-header
+        h3.modal-title Gửi yêu cầu thay đổi hợp đồng
+        button.modal-close(type="button", data-close-modal="request-modal") ×
+      form#request-form
+        .modal-body
+          #request-draft-banner.alert.alert-warning.hidden
+            span Đã khôi phục nội dung yêu cầu đang nhập dở của bạn.
+            button#btn-clear-request-draft.btn.btn-outline.btn-sm(type="button") Xóa nháp tạm
+          .form-group
+            label(for="req-type") Loại yêu cầu *
+            select#req-type.select(required)
+          #req-enddate-group.form-group
+            label(for="req-proposedEndDate") Ngày hết hạn đề xuất *
+            input#req-proposedEndDate.input(type="date")
+          .form-group
+            label(for="req-reason") Lý do / Nội dung đề nghị *
+            textarea#req-reason.textarea(required, placeholder="Mô tả chi tiết đề nghị gia hạn, điều chỉnh hoặc thanh lý...")
+        .modal-footer
+          button.btn.btn-outline(type="button", data-close-modal="request-modal") Hủy
+          button#btn-submit-request.btn.btn-primary(type="submit") Gửi yêu cầu
+
+  //- Modal Thêm mốc bàn giao (ADMIN/STAFF)
+  #handover-modal.modal-overlay
+    .modal
+      .modal-header
+        h3.modal-title Cập nhật mốc bàn giao / nghiệm thu
+        button.modal-close(type="button", data-close-modal="handover-modal") ×
+      form#handover-form
+        .modal-body
+          .form-group
+            label(for="h-title") Tên mốc bàn giao *
+            input#h-title.input(required, placeholder="Bàn giao đợt 2...")
+          .form-group
+            label(for="h-status") Trạng thái *
+            select#h-status.select(required)
+              option(value="IN_PROGRESS") Đang thực hiện (IN_PROGRESS)
+              option(value="SUBMITTED") Gửi khách hàng xác nhận (SUBMITTED)
+          .form-group
+            label(for="h-evidenceUrl") URL minh chứng (http:// hoặc https://)
+            input#h-evidenceUrl.input(type="url", placeholder="https://example.com/bien-ban-nghiem-thu")
+          .form-group
+            label(for="h-note") Ghi chú
+            textarea#h-note.textarea(placeholder="Chi tiết tiến độ bàn giao...")
+        .modal-footer
+          button.btn.btn-outline(type="button", data-close-modal="handover-modal") Hủy
+          button#btn-submit-handover.btn.btn-primary(type="submit") Lưu mốc bàn giao
+
+block scripts
+  script(src="/js/pages/contract-detail.js")

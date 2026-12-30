@@ -1,0 +1,102 @@
+extends layouts/main
+
+block topbarActions
+  button#btn-my-refresh.btn.btn-outline.btn-sm(type="button") Làm mới đồng bộ
+  button#btn-my-create-req.btn.btn-primary.btn-sm.hidden(type="button") + Gửi yêu cầu mới
+  a#btn-my-new.btn.btn-primary.btn-sm.hidden(href="/contracts") + Soạn nháp hợp đồng
+
+block content
+  #my-partner-banner.card.hidden(style="margin-bottom:16px")
+  #my-kpis.kpi-grid
+
+  .tabs
+    button.tab-btn.active(type="button", data-tab="contracts") Hợp đồng của tôi
+    button.tab-btn(type="button", data-tab="requests") Yêu cầu & Đề nghị
+    button.tab-btn(type="button", data-tab="handovers") Bàn giao & Nghiệm thu
+
+  #tab-my-contracts
+    .toolbar
+      input#my-search.input.filter-input(type="search", placeholder="Tìm mã hoặc tiêu đề hợp đồng...")
+      select#my-status.select.filter-select
+        option(value="") Tất cả trạng thái
+        option(value="DRAFT") Bản nháp
+        option(value="PENDING_APPROVAL") Chờ duyệt
+        option(value="ACTIVE") Đang hiệu lực
+        option(value="EXPIRING_SOON") Sắp hết hạn
+        option(value="EXPIRED") Đã hết hạn
+        option(value="TERMINATED") Đã thanh lý
+    #my-contracts-grid.grid-3
+      .card
+        .state-box
+          .spinner
+          div Đang tải...
+
+  #tab-my-requests.card.hidden
+    .card-header
+      h2.card-title Yêu cầu thay đổi hợp đồng (đối chiếu 2 chiều với Mobile App)
+      button#btn-tab-create-req.btn.btn-primary.btn-sm.hidden(type="button") + Gửi yêu cầu
+    #my-requests-wrap
+      .state-box
+        .spinner
+        div Đang tải...
+
+  #tab-my-handovers.card.hidden
+    .card-header
+      h2.card-title Tiến độ bàn giao & Xác nhận nghiệm thu
+      span#my-handovers-count.cell-sub
+    #my-handovers-wrap
+      .state-box
+        .spinner
+        div Đang tải...
+
+  //- Modal Tạo yêu cầu nhanh (có Auto-save localStorage gắn userId)
+  #create-req-modal.modal-overlay
+    .modal
+      .modal-header
+        h3.modal-title Gửi yêu cầu thay đổi hợp đồng
+        button.modal-close(type="button", data-close-modal="create-req-modal") ×
+      form#create-req-form
+        .modal-body
+          #my-req-draft-banner.alert.alert-warning.hidden
+            span Đã khôi phục bản nháp yêu cầu đang nhập dở của bạn.
+            button#btn-clear-my-req-draft.btn.btn-outline.btn-sm(type="button") Xóa nháp tạm
+          .form-group
+            label(for="cr-contractId") Chọn hợp đồng *
+            select#cr-contractId.select(required)
+          .form-group
+            label(for="cr-type") Loại yêu cầu *
+            select#cr-type.select(required)
+          #cr-enddate-group.form-group
+            label(for="cr-proposedEndDate") Ngày kết thúc đề xuất *
+            input#cr-proposedEndDate.input(type="date")
+          .form-group
+            label(for="cr-reason") Lý do / Nội dung đề nghị *
+            textarea#cr-reason.textarea(required, placeholder="Mô tả chi tiết đề nghị gia hạn, điều chỉnh hoặc thanh lý...")
+        .modal-footer
+          button.btn.btn-outline(type="button", data-close-modal="create-req-modal") Hủy
+          button#btn-submit-cr.btn.btn-primary(type="submit") Gửi yêu cầu
+
+  //- Modal sửa yêu cầu PENDING
+  #edit-req-modal.modal-overlay
+    .modal
+      .modal-header
+        h3.modal-title Sửa yêu cầu đang chờ duyệt (PENDING)
+        button.modal-close(type="button", data-close-modal="edit-req-modal") ×
+      form#edit-req-form
+        .modal-body
+          input#er-id(type="hidden")
+          .form-group
+            label(for="er-type") Loại yêu cầu *
+            select#er-type.select(required)
+          #er-enddate-group.form-group
+            label(for="er-proposedEndDate") Ngày kết thúc đề xuất *
+            input#er-proposedEndDate.input(type="date")
+          .form-group
+            label(for="er-reason") Lý do / Nội dung đề nghị *
+            textarea#er-reason.textarea(required)
+        .modal-footer
+          button.btn.btn-outline(type="button", data-close-modal="edit-req-modal") Hủy
+          button#btn-save-er.btn.btn-primary(type="submit") Lưu thay đổi
+
+block scripts
+  script(src="/js/pages/my-contracts.js")

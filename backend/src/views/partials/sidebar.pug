@@ -1,0 +1,37 @@
+aside#sidebar.sidebar
+  .sidebar-brand
+    .brand-mark CD
+    div
+      .brand-title Contract Desk
+      .brand-sub Quản lý hợp đồng
+  nav.sidebar-nav
+    .nav-section-label(data-role="ADMIN") Quản trị hệ thống
+    a.nav-link(href="/dashboard", data-role="ADMIN")
+      span.nav-icon 📊
+      span Dashboard
+    a.nav-link(href="/partners", data-role="ADMIN")
+      span.nav-icon 🏢
+      span Đối tác & Tài khoản
+    a.nav-link(href="/contracts", data-role="ADMIN")
+      span.nav-icon 📄
+      span Quản lý hợp đồng
+    a.nav-link(href="/requests", data-role="ADMIN")
+      span.nav-icon 📬
+      span Phê duyệt yêu cầu
+
+    .nav-section-label Không gian tác nghiệp
+    a.nav-link(href="/my-contracts")
+      span.nav-icon 🗂️
+      span Hợp đồng của tôi
+    a.nav-link(href="/my-contracts?tab=requests", data-role-non-admin="true")
+      span.nav-icon 📝
+      span Yêu cầu của tôi
+    a.nav-link(href="/my-contracts?tab=handovers", data-role-non-admin="true")
+      span.nav-icon 📦
+      span Bàn giao & Nghiệm thu
+  .sidebar-footer
+    button.btn.btn-pwa-sidebar.btn-block(type="button", data-pwa-install="true", style="margin-bottom:8px")
+      span ⬇
+      span(data-pwa-label="true") Tải App (PWA)
+    #sidebar-user-area.user-chip
+    button#btn-logout.btn.btn-ghost.btn-block(type="button") Đăng xuất

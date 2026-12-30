@@ -1,0 +1,30 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    meta(name="theme-color", content="#1d4ed8")
+    link(rel="manifest", href="/manifest.webmanifest")
+    link(rel="icon", type="image/png", href="/icons/icon-192.png")
+    link(rel="apple-touch-icon", href="/icons/icon-192.png")
+    title= title || 'Contract Desk'
+    link(rel="stylesheet", href="/css/styles.css")
+  body
+    .app-shell
+      include ../partials/sidebar
+      #sidebar-backdrop.sidebar-backdrop
+      .main-area
+        header.topbar
+          .topbar-left
+            button#menu-toggle.menu-toggle(type="button", aria-label="Mở menu") ☰
+            h1.topbar-title= pageTitle || title || 'Contract Desk'
+          .topbar-actions
+            block topbarActions
+        main#page-content.page-content
+          block content
+    #toast-container.toast-container
+    script(src="/js/api.js")
+    script(src="/js/draft.js")
+    script(src="/js/pwa.js")
+    script(src="/js/layout.js")
+    block scripts

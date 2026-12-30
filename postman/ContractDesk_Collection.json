@@ -1,0 +1,1285 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+    "name": "Contract Desk API Collection (v2.1)",
+    "description": "Bộ kiểm thử tự động >= 19 API (27 REST API + /health) chia 5 thư mục cho đồ án Contract Desk (Chủ đề 03). Chạy tuần tự bằng Collection Runner với ContractDesk Environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 - Auth & Profile",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/health"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test('DB connected', () => pm.expect(json.data.db).to.eql('connected'));",
+                  "pm.environment.set('runSuffix', String(Date.now()));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login - Admin",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@contractdesk.vn\",\n  \"password\": \"123456\"\n}" },
+            "url": "{{baseUrl}}/api/auth/login"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test('Role is ADMIN and no passwordHash', () => {",
+                  "  pm.expect(json.data.user.role).to.eql('ADMIN');",
+                  "  pm.expect(json.data.user.passwordHash).to.be.undefined;",
+                  "});",
+                  "pm.environment.set('adminToken', json.data.token);",
+                  "pm.environment.set('adminId', json.data.user._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login - Staff 1",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"staff1@contractdesk.vn\",\n  \"password\": \"123456\"\n}" },
+            "url": "{{baseUrl}}/api/auth/login"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test('Role is STAFF', () => pm.expect(json.data.user.role).to.eql('STAFF'));",
+                  "pm.environment.set('staff1Token', json.data.token);",
+                  "pm.environment.set('staff1Id', json.data.user._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login - Staff 2",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"staff2@contractdesk.vn\",\n  \"password\": \"123456\"\n}" },
+            "url": "{{baseUrl}}/api/auth/login"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.environment.set('staff2Token', json.data.token);",
+                  "pm.environment.set('staff2Id', json.data.user._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login - Customer 1",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"customer1@partner.vn\",\n  \"password\": \"123456\"\n}" },
+            "url": "{{baseUrl}}/api/auth/login"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test('Role is CUSTOMER', () => pm.expect(json.data.user.role).to.eql('CUSTOMER'));",
+                  "pm.environment.set('customer1Token', json.data.token);",
+                  "pm.environment.set('customer1Id', json.data.user._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login - Customer 2",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"customer2@partner.vn\",\n  \"password\": \"123456\"\n}" },
+            "url": "{{baseUrl}}/api/auth/login"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.environment.set('customer2Token', json.data.token);",
+                  "pm.environment.set('customer2Id', json.data.user._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get My Profile (/api/auth/me)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/auth/me"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test('Returns current user without passwordHash', () => {",
+                  "  pm.expect(json.data.email).to.eql('admin@contractdesk.vn');",
+                  "  pm.expect(json.data.passwordHash).to.be.undefined;",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List Users (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/users"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test('At least 5 seeded users & no passwordHash leaked', () => {",
+                  "  pm.expect(json.data.length).to.be.at.least(5);",
+                  "  json.data.forEach(u => pm.expect(u.passwordHash).to.be.undefined);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create Temp User (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Postman Temp Staff\",\n  \"email\": \"pm_user_{{runSuffix}}@contractdesk.vn\",\n  \"password\": \"123456\",\n  \"role\": \"STAFF\"\n}" },
+            "url": "{{baseUrl}}/api/users"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201 Created', () => pm.response.to.have.status(201));",
+                  "const json = pm.response.json();",
+                  "pm.environment.set('tempUserId', json.data._id);",
+                  "pm.environment.set('testEmail', json.data.email);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Disable Temp User (Admin PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"isActive\": false\n}" },
+            "url": "{{baseUrl}}/api/users/{{tempUserId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('User disabled', () => pm.expect(pm.response.json().data.isActive).to.eql(false));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02 - Partners & Contracts CRUD",
+      "item": [
+        {
+          "name": "List Partners (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/partners"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "const list = pm.response.json().data;",
+                  "pm.test('At least 2 seeded partners', () => pm.expect(list.length).to.be.at.least(2));",
+                  "const p1 = list.find(p => p.taxCode === '0316543210') || list[0];",
+                  "const p2 = list.find(p => p.taxCode === '0319876543') || list[1];",
+                  "pm.environment.set('partner1Id', p1._id);",
+                  "pm.environment.set('partner2Id', p2._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create Temp Partner (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"companyName\": \"Công ty Test Postman {{runSuffix}}\",\n  \"taxCode\": \"PM{{runSuffix}}\",\n  \"contactPerson\": \"Người test\",\n  \"phone\": \"0909999888\",\n  \"email\": \"pmpartner_{{runSuffix}}@example.com\",\n  \"customerUserId\": \"{{customer1Id}}\",\n  \"assignedStaffId\": \"{{staff1Id}}\"\n}" },
+            "url": "{{baseUrl}}/api/partners"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201 Created', () => pm.response.to.have.status(201));",
+                  "const p = pm.response.json().data;",
+                  "pm.environment.set('tempPartnerId', p._id);",
+                  "pm.environment.set('testTaxCode', p.taxCode);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update Temp Partner (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"phone\": \"0911222333\"\n}" },
+            "url": "{{baseUrl}}/api/partners/{{tempPartnerId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Phone updated', () => pm.expect(pm.response.json().data.phone).to.eql('0911222333'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List Contracts (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/contracts"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "const items = pm.response.json().data.items;",
+                  "pm.test('At least 4 seeded contracts', () => pm.expect(items.length).to.be.at.least(4));",
+                  "const p2Id = pm.environment.get('partner2Id');",
+                  "const c2 = items.find(c => String(c.partnerId._id || c.partnerId) === p2Id);",
+                  "if (c2) pm.environment.set('partner2ContractId', c2._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create DRAFT Contract (Staff 1)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{staff1Token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"contractCode\": \"PM-HD-{{runSuffix}}\",\n  \"title\": \"Hợp đồng kiểm thử tự động Postman\",\n  \"partnerId\": \"{{partner1Id}}\",\n  \"value\": 120000000,\n  \"startDate\": \"2026-12-01\",\n  \"endDate\": \"2027-12-01\",\n  \"termsSummary\": \"Điều khoản kiểm thử Postman Runner.\"\n}" },
+            "url": "{{baseUrl}}/api/contracts"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201 Created', () => pm.response.to.have.status(201));",
+                  "const c = pm.response.json().data;",
+                  "pm.test('Initial status is DRAFT & version 1', () => {",
+                  "  pm.expect(c.status).to.eql('DRAFT');",
+                  "  pm.expect(c.version).to.eql(1);",
+                  "});",
+                  "pm.environment.set('tempContractId', c._id);",
+                  "pm.environment.set('tempContractCode', c.contractCode);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update DRAFT Contract (Staff 1)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{staff1Token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"Hợp đồng kiểm thử tự động Postman (Đã sửa nháp)\"\n}" },
+            "url": "{{baseUrl}}/api/contracts/{{tempContractId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Title updated', () => pm.expect(pm.response.json().data.title).to.include('Đã sửa nháp'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Submit Contract for Approval (Staff 1)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{staff1Token}}" }],
+            "url": "{{baseUrl}}/api/contracts/{{tempContractId}}/submit"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Status is PENDING_APPROVAL', () => pm.expect(pm.response.json().data.status).to.eql('PENDING_APPROVAL'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject Contract back to DRAFT (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"reviewNote\": \"Bổ sung điều khoản SLA trước khi duyệt.\"\n}" },
+            "url": "{{baseUrl}}/api/contracts/{{tempContractId}}/reject"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "const c = pm.response.json().data;",
+                  "pm.test('Returned to DRAFT with rejectionReason', () => {",
+                  "  pm.expect(c.status).to.eql('DRAFT');",
+                  "  pm.expect(c.rejectionReason).to.include('SLA');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Resubmit Contract (Staff 1)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{staff1Token}}" }],
+            "url": "{{baseUrl}}/api/contracts/{{tempContractId}}/submit"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Status is PENDING_APPROVAL', () => pm.expect(pm.response.json().data.status).to.eql('PENDING_APPROVAL'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Approve Contract (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/contracts/{{tempContractId}}/approve"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Status is ACTIVE', () => pm.expect(pm.response.json().data.status).to.eql('ACTIVE'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Contract Detail (Customer 1)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{customer1Token}}" }],
+            "url": "{{baseUrl}}/api/contracts/{{tempContractId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Detail includes handovers & requests arrays', () => {",
+                  "  const d = pm.response.json().data;",
+                  "  pm.expect(d.handovers).to.be.an('array');",
+                  "  pm.expect(d.requests).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create Throwaway DRAFT Contract (Staff 1)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{staff1Token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"contractCode\": \"PM-DEL-{{runSuffix}}\",\n  \"title\": \"Hợp đồng nháp để kiểm thử DELETE 204\",\n  \"partnerId\": \"{{partner1Id}}\",\n  \"value\": 10000000,\n  \"startDate\": \"2027-01-01\",\n  \"endDate\": \"2027-06-01\"\n}" },
+            "url": "{{baseUrl}}/api/contracts"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201 Created', () => pm.response.to.have.status(201));",
+                  "pm.environment.set('tempDeleteContractId', pm.response.json().data._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete DRAFT Contract (Staff 1 -> 204)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{staff1Token}}" }],
+            "url": "{{baseUrl}}/api/contracts/{{tempDeleteContractId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 204 No Content', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03 - Contract Requests",
+      "item": [
+        {
+          "name": "List Requests (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/requests"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Has items array', () => pm.expect(pm.response.json().data.items).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create RENEW Request (Customer 1)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{customer1Token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"contractId\": \"{{tempContractId}}\",\n  \"requestType\": \"RENEW\",\n  \"proposedEndDate\": \"2028-12-01\",\n  \"reason\": \"Đề nghị gia hạn thêm 1 năm (Postman test).\"\n}" },
+            "url": "{{baseUrl}}/api/requests"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201 Created', () => pm.response.to.have.status(201));",
+                  "const r = pm.response.json().data;",
+                  "pm.test('Status is PENDING', () => pm.expect(r.status).to.eql('PENDING'));",
+                  "pm.environment.set('tempRequestId', r._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Staff 1 Reads Customer 1 Request (Assigned)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{staff1Token}}" }],
+            "url": "{{baseUrl}}/api/requests/{{tempRequestId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Requester role is CUSTOMER', () => pm.expect(pm.response.json().data.requesterRole).to.eql('CUSTOMER'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update PENDING Request (Customer 1)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{customer1Token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"reason\": \"Đề nghị gia hạn thêm 1 năm (đã cập nhật lý do).\"\n}" },
+            "url": "{{baseUrl}}/api/requests/{{tempRequestId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Reason updated', () => pm.expect(pm.response.json().data.reason).to.include('đã cập nhật'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Approve Request & Increment Version (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"decision\": \"APPROVED\",\n  \"reviewNote\": \"Đồng ý gia hạn.\"\n}" },
+            "url": "{{baseUrl}}/api/requests/{{tempRequestId}}/review"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json().data;",
+                  "pm.test('Request APPROVED & contract version incremented to 2', () => {",
+                  "  pm.expect(r.status).to.eql('APPROVED');",
+                  "  pm.expect(r.contractId.version).to.eql(2);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create PENDING Request for 409/DELETE Test (Customer 1)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{customer1Token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"contractId\": \"{{tempContractId}}\",\n  \"requestType\": \"AMENDMENT\",\n  \"reason\": \"Yêu cầu tạm để kiểm thử xung đột 409 và xóa 204.\"\n}" },
+            "url": "{{baseUrl}}/api/requests"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201 Created', () => pm.response.to.have.status(201));",
+                  "pm.environment.set('tempPendingReqId', pm.response.json().data._id);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04 - Handover & Dashboard",
+      "item": [
+        {
+          "name": "Create Handover Milestone (Staff 1)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{staff1Token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"milestoneTitle\": \"Bàn giao nghiệm thu Postman\",\n  \"note\": \"Đang hoàn tất biên bản.\",\n  \"evidenceUrl\": \"https://example.com/contract-desk/pm-evidence\",\n  \"status\": \"IN_PROGRESS\"\n}" },
+            "url": "{{baseUrl}}/api/contracts/{{tempContractId}}/handovers"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201 Created', () => pm.response.to.have.status(201));",
+                  "pm.environment.set('tempHandoverId', pm.response.json().data._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Submit Handover (Staff 1 -> SUBMITTED)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{staff1Token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"SUBMITTED\",\n  \"note\": \"Đã gửi khách hàng xác nhận.\"\n}" },
+            "url": "{{baseUrl}}/api/handovers/{{tempHandoverId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Status is SUBMITTED', () => pm.expect(pm.response.json().data.status).to.eql('SUBMITTED'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Confirm Handover (Customer 1 -> CONFIRMED_BY_CUSTOMER)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{customer1Token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"CONFIRMED_BY_CUSTOMER\"\n}" },
+            "url": "{{baseUrl}}/api/handovers/{{tempHandoverId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Confirmed by customer', () => pm.expect(pm.response.json().data.status).to.eql('CONFIRMED_BY_CUSTOMER'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List Handovers by Contract (Customer 1)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{customer1Token}}" }],
+            "url": "{{baseUrl}}/api/contracts/{{tempContractId}}/handovers"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('At least 1 handover returned', () => pm.expect(pm.response.json().data.length).to.be.at.least(1));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Dashboard Summary (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/dashboard/summary"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "const d = pm.response.json().data;",
+                  "pm.test('KPIs and byStatus present', () => {",
+                  "  pm.expect(d.kpis.totalContracts).to.be.above(0);",
+                  "  pm.expect(d.byStatus).to.be.an('object');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "05 - Security & Conflict Tests",
+      "item": [
+        {
+          "name": "401 - Missing Authorization Token",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/contracts"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 401 Unauthorized', () => pm.response.to.have.status(401));",
+                  "pm.test('Has error envelope', () => pm.expect(pm.response.json().error.code).to.be.a('string'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "401 - Invalid Bearer Token",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer invalid.jwt.token" }],
+            "url": "{{baseUrl}}/api/auth/me"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 401 Unauthorized', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "400 - Invalid ObjectId",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/contracts/not-a-valid-id"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400 Bad Request', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "400 - Invalid Contract Date Range",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{staff1Token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"contractCode\": \"PM-BAD-DATE-{{runSuffix}}\",\n  \"title\": \"Bad date test\",\n  \"partnerId\": \"{{partner1Id}}\",\n  \"value\": 5000,\n  \"startDate\": \"2027-12-31\",\n  \"endDate\": \"2027-01-01\"\n}" },
+            "url": "{{baseUrl}}/api/contracts"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400 Bad Request', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "400 - Invalid Evidence URL",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{staff1Token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"milestoneTitle\": \"Bad URL test\",\n  \"evidenceUrl\": \"ftp://invalid-url\"\n}" },
+            "url": "{{baseUrl}}/api/contracts/{{tempContractId}}/handovers"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400 Bad Request', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "400 - Reject Contract Without Review Note",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"reviewNote\": \"\"\n}" },
+            "url": "{{baseUrl}}/api/contracts/{{tempContractId}}/reject"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400 Bad Request', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "403 - IDOR: Customer 1 Access Customer 2 Contract",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{customer1Token}}" }],
+            "url": "{{baseUrl}}/api/contracts/{{partner2ContractId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 403 Forbidden (IDOR blocked)', () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "403 - IDOR: Staff 1 Access Staff 2 Contract",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{staff1Token}}" }],
+            "url": "{{baseUrl}}/api/contracts/{{partner2ContractId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 403 Forbidden (IDOR blocked)', () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "403 - Staff Calling Admin Endpoint (Approve)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{staff1Token}}" }],
+            "url": "{{baseUrl}}/api/contracts/{{tempContractId}}/approve"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 403 Forbidden', () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "403 - Staff Spoofing role=ADMIN to Create User",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{staff1Token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Spoofed\",\n  \"email\": \"spoof@test.vn\",\n  \"password\": \"123456\",\n  \"role\": \"ADMIN\"\n}" },
+            "url": "{{baseUrl}}/api/users"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 403 Forbidden (Anti-spoofing)', () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "403 - Staff Sending TERMINATE Request",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{staff1Token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"contractId\": \"{{tempContractId}}\",\n  \"requestType\": \"TERMINATE\",\n  \"reason\": \"Staff không được gửi TERMINATE.\"\n}" },
+            "url": "{{baseUrl}}/api/requests"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 403 Forbidden', () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "404 - Non-Existent Valid ObjectId",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/contracts/650000000000000000000000"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404 Not Found', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "409 - Duplicate PENDING Request (Unique Partial Index)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{staff1Token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"contractId\": \"{{tempContractId}}\",\n  \"requestType\": \"AMENDMENT\",\n  \"reason\": \"Gửi trùng khi đang có yêu cầu PENDING.\"\n}" },
+            "url": "{{baseUrl}}/api/requests"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 409 Conflict', () => pm.response.to.have.status(409));",
+                  "pm.test('Code PENDING_REQUEST_EXISTS', () => pm.expect(pm.response.json().error.code).to.eql('PENDING_REQUEST_EXISTS'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "409 - Delete Partner With Existing Contracts",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/partners/{{partner1Id}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 409 Conflict', () => pm.response.to.have.status(409));",
+                  "pm.test('Code PARTNER_HAS_CONTRACTS', () => pm.expect(pm.response.json().error.code).to.eql('PARTNER_HAS_CONTRACTS'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "409 - Delete Non-DRAFT Contract",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/contracts/{{tempContractId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 409 Conflict', () => pm.response.to.have.status(409));",
+                  "pm.test('Code CONTRACT_NOT_DRAFT', () => pm.expect(pm.response.json().error.code).to.eql('CONTRACT_NOT_DRAFT'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "409 - Edit Already Reviewed Request",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{customer1Token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"reason\": \"Thử sửa yêu cầu đã duyệt.\"\n}" },
+            "url": "{{baseUrl}}/api/requests/{{tempRequestId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 409 Conflict', () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "409 - Duplicate Contract Code",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{staff1Token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"contractCode\": \"{{tempContractCode}}\",\n  \"title\": \"Duplicate code\",\n  \"partnerId\": \"{{partner1Id}}\",\n  \"value\": 1000,\n  \"startDate\": \"2027-01-01\",\n  \"endDate\": \"2027-06-01\"\n}" },
+            "url": "{{baseUrl}}/api/contracts"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 409 Conflict', () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "409 - Duplicate Email",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Dup User\",\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"123456\",\n  \"role\": \"STAFF\"\n}" },
+            "url": "{{baseUrl}}/api/users"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 409 Conflict', () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "409 - Duplicate Partner Tax Code",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"companyName\": \"Dup Partner\",\n  \"taxCode\": \"{{testTaxCode}}\",\n  \"contactPerson\": \"Test\",\n  \"phone\": \"0900000000\",\n  \"email\": \"dup@partner.vn\",\n  \"customerUserId\": \"{{customer1Id}}\",\n  \"assignedStaffId\": \"{{staff1Id}}\"\n}" },
+            "url": "{{baseUrl}}/api/partners"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 409 Conflict', () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cleanup - Delete Temp PENDING Request (204)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{customer1Token}}" }],
+            "url": "{{baseUrl}}/api/requests/{{tempPendingReqId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 204 No Content', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cleanup - Delete Temp Partner (204)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/partners/{{tempPartnerId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 204 No Content', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

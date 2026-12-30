@@ -1,0 +1,69 @@
+extends layouts/main
+
+block topbarActions
+  button#btn-new-contract.btn.btn-primary.btn-sm(type="button") + Soạn hợp đồng mới
+
+block content
+  .toolbar
+    input#filter-q.input.filter-input(type="search", placeholder="Tìm theo mã hợp đồng hoặc tiêu đề...")
+    select#filter-status.select.filter-select
+      option(value="") Tất cả trạng thái
+      option(value="DRAFT") Bản nháp (DRAFT)
+      option(value="PENDING_APPROVAL") Chờ duyệt (PENDING_APPROVAL)
+      option(value="ACTIVE") Đang hiệu lực (ACTIVE)
+      option(value="EXPIRING_SOON") Sắp hết hạn (EXPIRING_SOON)
+      option(value="EXPIRED") Đã hết hạn (EXPIRED)
+      option(value="TERMINATED") Đã thanh lý (TERMINATED)
+    select#filter-partner.select.filter-select
+      option(value="") Tất cả đối tác
+    button#btn-search-contracts.btn.btn-outline.btn-sm(type="button") Lọc
+
+  .card
+    .card-header
+      h2.card-title Danh sách Hợp đồng
+      span#contracts-count.cell-sub
+    #contracts-table-wrap
+      .state-box
+        .spinner
+        div Đang tải...
+
+  //- Modal Tạo / Sửa Hợp đồng (có Auto-save localStorage gắn userId)
+  #contract-modal.modal-overlay
+    .modal
+      .modal-header
+        h3#contract-modal-title.modal-title Soạn thảo hợp đồng mới (DRAFT)
+        button.modal-close(type="button", data-close-modal="contract-modal") ×
+      form#contract-form
+        .modal-body
+          #contract-draft-banner.alert.alert-warning.hidden
+            span Đã khôi phục bản nháp tạm chưa lưu trên trình duyệt của bạn.
+            button#btn-clear-contract-draft.btn.btn-outline.btn-sm(type="button") Xóa nháp tạm
+          input#c-id(type="hidden")
+          .form-grid
+            .form-group
+              label(for="c-code") Mã hợp đồng *
+              input#c-code.input(required, placeholder="HD-2026-005")
+            .form-group
+              label(for="c-partnerId") Đối tác *
+              select#c-partnerId.select(required)
+            .form-group.full
+              label(for="c-title") Tiêu đề hợp đồng *
+              input#c-title.input(required, placeholder="Hợp đồng cung cấp dịch vụ...")
+            .form-group
+              label(for="c-value") Giá trị hợp đồng (VNĐ) *
+              input#c-value.input(type="number", min="0", required, placeholder="150000000")
+            .form-group
+              label(for="c-startDate") Ngày bắt đầu *
+              input#c-startDate.input(type="date", required)
+            .form-group
+              label(for="c-endDate") Ngày kết thúc *
+              input#c-endDate.input(type="date", required)
+            .form-group.full
+              label(for="c-termsSummary") Tóm tắt điều khoản
+              textarea#c-termsSummary.textarea(placeholder="Phạm vi công việc, SLA, điều khoản thanh toán...")
+        .modal-footer
+          button.btn.btn-outline(type="button", data-close-modal="contract-modal") Đóng
+          button#btn-save-contract.btn.btn-primary(type="submit") Lưu bản nháp
+
+block scripts
+  script(src="/js/pages/contracts.js")

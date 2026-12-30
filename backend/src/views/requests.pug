@@ -1,0 +1,46 @@
+extends layouts/main
+
+block content
+  .toolbar
+    select#filter-req-status.select.filter-select
+      option(value="") Tất cả trạng thái
+      option(value="PENDING", selected) Chờ duyệt (PENDING)
+      option(value="APPROVED") Đã duyệt (APPROVED)
+      option(value="REJECTED") Đã từ chối (REJECTED)
+    select#filter-req-type.select.filter-select
+      option(value="") Tất cả loại yêu cầu
+      option(value="RENEW") Gia hạn (RENEW)
+      option(value="AMENDMENT") Điều chỉnh (AMENDMENT)
+      option(value="TERMINATE") Thanh lý (TERMINATE)
+    button#btn-refresh-requests.btn.btn-outline.btn-sm(type="button") Làm mới
+
+  .card
+    .card-header
+      h2.card-title Hàng đợi yêu cầu thay đổi hợp đồng
+      span#requests-count.cell-sub
+    #requests-table-wrap
+      .state-box
+        .spinner
+        div Đang tải...
+
+  //- Modal Xét duyệt yêu cầu
+  #review-modal.modal-overlay
+    .modal
+      .modal-header
+        h3#review-modal-title.modal-title Xét duyệt yêu cầu
+        button.modal-close(type="button", data-close-modal="review-modal") ×
+      form#review-form
+        .modal-body
+          input#review-request-id(type="hidden")
+          input#review-decision(type="hidden")
+          #review-summary.alert.alert-info
+          .form-group
+            label(for="review-note") Ghi chú xét duyệt / Lý do từ chối
+              span#review-note-req.hidden(style="color:var(--danger)")  *
+            textarea#review-note.textarea(placeholder="Nhập ghi chú phản hồi cho Staff/Customer...")
+        .modal-footer
+          button.btn.btn-outline(type="button", data-close-modal="review-modal") Hủy
+          button#btn-submit-review.btn.btn-primary(type="submit") Xác nhận
+
+block scripts
+  script(src="/js/pages/requests.js")
