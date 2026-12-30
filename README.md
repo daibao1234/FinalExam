@@ -20,8 +20,9 @@ Hệ thống quản lý vòng đời hợp đồng theo mô hình **"Một sinh 
 
 | Hạng mục | Liên kết |
 |---|---|
-| **Website / API Deploy (HTTPS)** | `[Dán link https://... sau khi deploy Render/Railway]` |
-| **Health Check API** | `[Dán link https://.../health]` |
+| **GitHub Repository** | [github.com/daibao1234/FinalExam](https://github.com/daibao1234/FinalExam) |
+| **Website / API Deploy (HTTPS)** | [https://contract-desk-rc9f.onrender.com](https://contract-desk-rc9f.onrender.com) |
+| **Health Check API** | [https://contract-desk-rc9f.onrender.com/health](https://contract-desk-rc9f.onrender.com/health) |
 | **File cài đặt APK Android** | `[Dán link tải .apk từ EAS Build]` |
 | **Video Demo bảo vệ đồ án** | `[Dán link YouTube / Google Drive]` |
 | **Tài liệu phân tích & thiết kế** | [DOC.md](./DOC.md) |

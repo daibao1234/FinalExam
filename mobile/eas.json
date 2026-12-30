@@ -13,7 +13,7 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://your-contractdesk-api.onrender.com"
+        "EXPO_PUBLIC_API_URL": "https://contract-desk-rc9f.onrender.com"
       }
     },
     "production": {
