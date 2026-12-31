@@ -1,4 +1,4 @@
-# Contract Desk – Hệ thống quản lý hợp đồng (Chủ đề 03)
+# Contract Desk – Hệ thống quản lý hợp đồng
 
 **Bài Kết Thúc Môn (KTM)** kết hợp hai học phần (**NodeJS Web** & **Lập trình di động Android**) theo mô hình **"Một sinh viên – Một hệ thống – Hai nền tảng"**: Website quản trị & RESTful API (NodeJS + Express + Pug + PWA + MongoDB Atlas) và Ứng dụng di động Android (React Native – Expo) dùng chung một cơ sở dữ liệu tập trung.
 
