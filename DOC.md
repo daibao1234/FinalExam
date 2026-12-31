@@ -13,9 +13,9 @@
 | Họ và tên sinh viên | `[Điền họ tên sinh viên]` |
 | MSSV | `[Điền MSSV]` |
 | Lớp | `[Điền lớp]` |
-| Môn học kết hợp | Môn NodeJS Web & Môn Lập trình di động Android |
-| Giảng viên hướng dẫn | `[Điền tên giảng viên]` |
-| Phiên bản tài liệu | v1.0 – Khởi tạo thiết kế kiến trúc |
+| Môn học | Bài Kết Thúc Môn (KTM): NodeJS Web & Lập trình di động Android |
+| Giảng viên bộ môn | `[Điền tên giảng viên]` |
+| Phiên bản tài liệu | v1.1 – Cập nhật chuẩn nộp bài KTM |
 
 ---
 
@@ -378,11 +378,11 @@ Chạy lặp lại nhiều lần không sinh dữ liệu trùng lặp (`upsert` 
 
 | Loại | Số lượng | Dữ liệu chi tiết |
 |---|---|---|
-| `users` | 5 | `admin@contractdesk.vn` (`ADMIN`), `staff1@contractdesk.vn` (`STAFF` - ĐT 1), `staff2@contractdesk.vn` (`STAFF` - ĐT 2), `customer1@partner.vn` (`CUSTOMER` - ĐT 1), `customer2@partner.vn` (`CUSTOMER` - ĐT 2) |
-| `partners` | 2 | **Đối tác 1:** Công ty TNHH Sao Việt (`staff1` / `customer1`) · **Đối tác 2:** Công ty CP Minh Phát (`staff2` / `customer2`) |
-| `contracts` | 4 | `HD-2026-001` (`ACTIVE`, ĐT 1) · `HD-2026-002` (`EXPIRING_SOON`, còn 14 ngày, ĐT 1) · `HD-2026-003` (`PENDING_APPROVAL`, ĐT 2) · `HD-2026-004` (`DRAFT`, ĐT 2) |
-| `contractrequests` | 2 | 1 `PENDING` loại `AMENDMENT` trên `HD-2026-001` (`customer1`) · 1 `PENDING` loại `RENEW` trên `HD-2026-002` (`staff1`) |
-| `handoverlogs` | 2 | 1 `SUBMITTED` trên `HD-2026-001` (sẵn sàng để `customer1` xác nhận) · 1 `IN_PROGRESS` trên `HD-2026-002` |
+| `users` | 8 | 5 tài khoản demo chính (`admin@contractdesk.vn`, `staff1@contractdesk.vn`, `staff2@contractdesk.vn`, `customer1@partner.vn`, `customer2@partner.vn`) + 3 tài khoản mở rộng (`staff3`, `customer3`, `customer4`) |
+| `partners` | 6 | 2 đối tác gốc (**Công ty TNHH Sao Việt**, **Công ty CP Minh Phát**) + 4 đối tác đa ngành (**Logistics Đại Dương**, **Bán lẻ An Khang**, **Y tế Phương Đông**, **Năng lượng Xanh Việt Nam**) |
+| `contracts` | 16 | Đủ cả 6 trạng thái (`ACTIVE`, `EXPIRING_SOON`, `PENDING_APPROVAL`, `DRAFT`, `EXPIRED`, `TERMINATED`), giá trị 65 triệu – 1.25 tỷ ₫, trải đều 6 tháng gần nhất |
+| `contractrequests` | 8 | 3 `PENDING` trên 3 hợp đồng khác nhau (tuân thủ Unique Partial Index), 3 `APPROVED`, 2 `REJECTED` |
+| `handoverlogs` | 10 | Đủ 3 trạng thái `CONFIRMED_BY_CUSTOMER` (4), `SUBMITTED` (3), `IN_PROGRESS` (3) kèm URL minh chứng |
 
 ---
 
@@ -641,7 +641,7 @@ sequenceDiagram
 
 ---
 
-## 9. Kế hoạch triển khai theo giai đoạn & Kịch bản bảo vệ đồ án
+## 9. Kế hoạch triển khai theo giai đoạn & Kịch bản kiểm thử sản phẩm
 
 ### 9.1. Phân rã giai đoạn triển khai
 
@@ -654,7 +654,7 @@ sequenceDiagram
 | **Giai đoạn 5** | Mobile React Native Expo (9 màn hình, SecureStore, AsyncStorage, offline handling, `eas.json`) | `expo export` sạch lỗi, sẵn sàng build APK |
 | **Giai đoạn 6** | Deploy MongoDB Atlas + HTTPS Hosting + Build APK + Tổng duyệt demo | Link HTTPS, APK và video demo sẵn sàng nộp |
 
-### 9.2. Kịch bản Demo bảo vệ đồ án (6 bước liền mạch)
+### 9.2. Kịch bản Demo sản phẩm KTM (6 bước liền mạch)
 1. **Cross-platform sync:** `staff1` đăng nhập App Android → tạo hợp đồng `DRAFT` & trình `PENDING_APPROVAL` → `admin` mở Website `/contracts` thấy ngay, bấm **Duyệt** → `staff1` & `customer1` kéo làm mới App thấy `ACTIVE`.
 2. **Xử lý xung đột `409`:** `customer1` gửi yêu cầu `RENEW` → thành công `PENDING`; gửi tiếp yêu cầu thứ 2 trên cùng hợp đồng → bị chặn với thông báo lỗi `409`.
 3. **Chống IDOR `403`:** Gọi Postman hoặc truy cập chéo `customer1` vào hợp đồng của `customer2` → nhận `403 Forbidden`.
