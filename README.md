@@ -23,7 +23,6 @@
 | **GitHub Repository** | [github.com/daibao1234/FinalExam](https://github.com/daibao1234/FinalExam) |
 | **Website / API Deploy (HTTPS)** | [https://contract-desk-rc9f.onrender.com](https://contract-desk-rc9f.onrender.com) |
 | **Health Check API** | [https://contract-desk-rc9f.onrender.com/health](https://contract-desk-rc9f.onrender.com/health) |
-| **File cài đặt APK Android** | `[Dán link tải .apk từ EAS Build]` |
 | **Tài liệu phân tích & thiết kế** | [DOC.md](./DOC.md) |
 
 ---
