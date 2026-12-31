@@ -54,7 +54,7 @@
 
     wrap.innerHTML = `
       <div class="table-wrap">
-        <table>
+        <table class="responsive-table">
           <thead>
             <tr>
               <th>Hợp đồng</th>
@@ -71,13 +71,12 @@
               .map(
                 (r) => `
               <tr>
-                <td class="nowrap">
+                <td class="nowrap" data-label="Hợp đồng">
                   <a href="/contracts/${r.contractId?._id}" class="code-pill">${CD.escapeHtml(r.contractId?.contractCode || '—')}</a>
-                  <div class="cell-sub" style="margin-top:4px">${CD.escapeHtml(r.contractId?.partnerId?.companyName || '')}</div>
-                  <div class="cell-sub">v${r.contractId?.version || 1}</div>
+                  <div class="cell-sub" style="margin-top:4px">${CD.escapeHtml(r.contractId?.partnerId?.companyName || '')} · v${r.contractId?.version || 1}</div>
                 </td>
-                <td class="nowrap"><span class="badge badge-version">${CD.escapeHtml(CD.requestTypeLabel(r.requestType))}</span></td>
-                <td class="nowrap">
+                <td class="nowrap" data-label="Loại"><span class="badge badge-version">${CD.escapeHtml(CD.requestTypeLabel(r.requestType))}</span></td>
+                <td class="nowrap" data-label="Người gửi">
                   <div class="cell-flex">
                     ${CD.avatarHtml(r.requestedBy?.name || 'U', true)}
                     <div>
@@ -86,21 +85,21 @@
                     </div>
                   </div>
                 </td>
-                <td style="min-width:240px;max-width:340px">
+                <td style="min-width:240px;max-width:340px" data-label="Nội dung">
                   <div>${CD.escapeHtml(r.reason)}</div>
                   ${r.proposedEndDate ? `<div class="cell-sub" style="margin-top:4px;color:var(--primary);font-weight:600">Hạn mới đề xuất: ${CD.formatDate(r.proposedEndDate)}</div>` : ''}
                   ${r.reviewNote ? `<div class="cell-sub" style="margin-top:4px">Phản hồi Admin: ${CD.escapeHtml(r.reviewNote)}</div>` : ''}
                   <div class="cell-sub" style="margin-top:4px">Gửi lúc: ${CD.formatDateTime(r.createdAt)}</div>
                 </td>
-                <td class="nowrap">
+                <td class="nowrap" data-label="Người xử lý">
                   ${
                     r.reviewedBy
                       ? `<div class="cell-main">${CD.escapeHtml(r.reviewedBy.name)}</div><div class="cell-sub">${CD.formatDateTime(r.reviewedAt)}</div>`
                       : '<span class="cell-sub">Chưa xử lý</span>'
                   }
                 </td>
-                <td class="nowrap">${CD.statusBadge(r.status)}</td>
-                <td class="nowrap">
+                <td class="nowrap" data-label="Trạng thái">${CD.statusBadge(r.status)}</td>
+                <td class="nowrap td-actions" data-label="Thao tác">
                   ${
                     r.status === 'PENDING'
                       ? `<div class="actions-row">

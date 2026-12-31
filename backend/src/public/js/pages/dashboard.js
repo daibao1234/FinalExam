@@ -172,7 +172,7 @@
         expiringSoonList.length === 0
           ? CD.renderEmpty('Không có hợp đồng sắp hết hạn', 'Tất cả hợp đồng đang hiệu lực đều còn trên 30 ngày.')
           : `<div class="table-wrap">
-              <table>
+              <table class="responsive-table">
                 <thead>
                   <tr>
                     <th>Mã HĐ</th>
@@ -187,14 +187,14 @@
                     .map(
                       (c) => `
                     <tr>
-                      <td class="code-cell"><span class="code-pill">${CD.escapeHtml(c.contractCode)}</span></td>
-                      <td>
+                      <td class="code-cell" data-label="Mã HĐ"><span class="code-pill">${CD.escapeHtml(c.contractCode)}</span></td>
+                      <td data-label="Hợp đồng">
                         <div class="cell-main">${CD.escapeHtml(c.title)}</div>
                         <div class="cell-sub">${CD.escapeHtml(c.partnerId?.companyName || '—')} · ${CD.escapeHtml(c.assignedStaffId?.name || '—')}</div>
                       </td>
-                      <td class="nowrap">${CD.formatDate(c.endDate)}</td>
-                      <td class="nowrap"><strong>${CD.formatVND(c.value)}</strong></td>
-                      <td class="nowrap"><a class="btn btn-outline btn-sm" href="/contracts/${c._id}">Chi tiết</a></td>
+                      <td class="nowrap" data-label="Hết hạn">${CD.formatDate(c.endDate)}</td>
+                      <td class="nowrap" data-label="Giá trị"><strong>${CD.formatVND(c.value)}</strong></td>
+                      <td class="nowrap td-actions" data-label="Thao tác"><a class="btn btn-outline btn-sm" href="/contracts/${c._id}">Chi tiết</a></td>
                     </tr>`
                     )
                     .join('')}

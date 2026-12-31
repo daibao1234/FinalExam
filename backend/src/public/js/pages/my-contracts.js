@@ -275,7 +275,7 @@
 
     reqWrap.innerHTML = `
       <div class="table-wrap">
-        <table>
+        <table class="responsive-table">
           <thead>
             <tr>
               <th>Hợp đồng</th>
@@ -292,22 +292,22 @@
                 const isOwner = String(r.requestedBy?._id || r.requestedBy) === String(currentUser._id);
                 return `
                   <tr>
-                    <td>
-                      <a class="cell-main" href="/contracts/${r.contractId?._id}">${CD.escapeHtml(r.contractId?.contractCode || '—')}</a>
-                      <div class="cell-sub">${CD.formatDate(r.createdAt)}</div>
+                    <td data-label="Hợp đồng">
+                      <a class="code-pill" href="/contracts/${r.contractId?._id}">${CD.escapeHtml(r.contractId?.contractCode || '—')}</a>
+                      <div class="cell-sub" style="margin-top:3px">${CD.formatDate(r.createdAt)}</div>
                     </td>
-                    <td><span class="badge badge-version">${CD.escapeHtml(CD.requestTypeLabel(r.requestType))}</span></td>
-                    <td>
+                    <td data-label="Loại"><span class="badge badge-version">${CD.escapeHtml(CD.requestTypeLabel(r.requestType))}</span></td>
+                    <td data-label="Người gửi">
                       <div class="cell-main">${CD.escapeHtml(r.requestedBy?.name || '—')}</div>
-                      <div class="cell-sub">${CD.escapeHtml(r.requesterRole)}</div>
+                      <div class="cell-sub">${CD.escapeHtml(CD.roleLabel(r.requesterRole))}</div>
                     </td>
-                    <td style="max-width:320px">
+                    <td style="max-width:320px" data-label="Nội dung">
                       <div>${CD.escapeHtml(r.reason)}</div>
                       ${r.proposedEndDate ? `<div class="cell-sub" style="color:var(--primary)">Hạn đề xuất: ${CD.formatDate(r.proposedEndDate)}</div>` : ''}
                       ${r.reviewNote ? `<div class="cell-sub">Phản hồi Admin: ${CD.escapeHtml(r.reviewNote)}</div>` : ''}
                     </td>
-                    <td>${CD.statusBadge(r.status)}</td>
-                    <td>
+                    <td data-label="Trạng thái">${CD.statusBadge(r.status)}</td>
+                    <td class="td-actions" data-label="Thao tác">
                       ${
                         isOwner && r.status === 'PENDING'
                           ? `<div class="actions-row">
@@ -341,7 +341,7 @@
 
     handoverWrap.innerHTML = `
       <div class="table-wrap">
-        <table>
+        <table class="responsive-table">
           <thead>
             <tr>
               <th>Hợp đồng</th>
@@ -356,17 +356,17 @@
               .map(
                 (h) => `
               <tr>
-                <td>
-                  <a class="cell-main" href="/contracts/${h.contractId}">${CD.escapeHtml(h.contractCode || '—')}</a>
-                  <div class="cell-sub">${CD.formatDate(h.updatedAt)}</div>
+                <td data-label="Hợp đồng">
+                  <a class="code-pill" href="/contracts/${h.contractId}">${CD.escapeHtml(h.contractCode || '—')}</a>
+                  <div class="cell-sub" style="margin-top:3px">${CD.formatDate(h.updatedAt)}</div>
                 </td>
-                <td class="cell-main">${CD.escapeHtml(h.milestoneTitle)}</td>
-                <td style="max-width:300px">
+                <td class="cell-main" data-label="Mốc bàn giao">${CD.escapeHtml(h.milestoneTitle)}</td>
+                <td style="max-width:300px" data-label="Ghi chú">
                   <div>${CD.escapeHtml(h.note || '—')}</div>
                   ${h.evidenceUrl ? `<a href="${CD.escapeHtml(h.evidenceUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:12px">Xem minh chứng ↗</a>` : ''}
                 </td>
-                <td>${CD.statusBadge(h.status)}</td>
-                <td>
+                <td data-label="Trạng thái">${CD.statusBadge(h.status)}</td>
+                <td class="td-actions" data-label="Thao tác">
                   ${
                     currentUser.role === 'CUSTOMER' && h.status === 'SUBMITTED'
                       ? `<button type="button" class="btn btn-success btn-sm" data-confirm-h="${h._id}">Xác nhận đã nhận</button>`

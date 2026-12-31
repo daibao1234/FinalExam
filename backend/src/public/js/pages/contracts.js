@@ -106,7 +106,7 @@
 
     wrap.innerHTML = `
       <div class="table-wrap">
-        <table>
+        <table class="responsive-table">
           <thead>
             <tr>
               <th>Mã HĐ</th>
@@ -125,28 +125,27 @@
               .map(
                 (c) => `
               <tr>
-                <td class="code-cell"><a href="/contracts/${c._id}" class="code-pill">${CD.escapeHtml(c.contractCode)}</a></td>
-                <td style="min-width:210px">
+                <td class="code-cell" data-label="Mã HĐ"><a href="/contracts/${c._id}" class="code-pill">${CD.escapeHtml(c.contractCode)}</a></td>
+                <td style="min-width:210px" data-label="Tên hợp đồng">
                   <a href="/contracts/${c._id}" class="cell-main">${CD.escapeHtml(c.title)}</a>
                 </td>
-                <td style="min-width:170px">
+                <td style="min-width:170px" data-label="Đối tác">
                   <div class="cell-flex">
                     ${CD.avatarHtml(c.partnerId?.companyName || 'DT', true)}
                     <div class="cell-main">${CD.escapeHtml(c.partnerId?.companyName || '—')}</div>
                   </div>
                 </td>
-                <td class="nowrap">
+                <td class="nowrap" data-label="Phụ trách">
                   <div>${CD.escapeHtml(c.assignedStaffId?.name || '—')}</div>
                   <div class="cell-sub">${CD.escapeHtml(c.assignedStaffId?.email || '')}</div>
                 </td>
-                <td class="nowrap"><strong>${CD.formatVND(c.value)}</strong></td>
-                <td class="nowrap">
-                  <div>${CD.formatDate(c.startDate)}</div>
-                  <div class="cell-sub">→ ${CD.formatDate(c.endDate)}</div>
+                <td class="nowrap" data-label="Giá trị"><strong>${CD.formatVND(c.value)}</strong></td>
+                <td class="nowrap" data-label="Thời hạn">
+                  <div>${CD.formatDate(c.startDate)} → ${CD.formatDate(c.endDate)}</div>
                 </td>
-                <td class="nowrap"><span class="badge badge-version">v${c.version || 1}</span></td>
-                <td class="nowrap">${CD.statusBadge(c.status)}</td>
-                <td class="nowrap">
+                <td class="nowrap" data-label="Phiên bản"><span class="badge badge-version">v${c.version || 1}</span></td>
+                <td class="nowrap" data-label="Trạng thái">${CD.statusBadge(c.status)}</td>
+                <td class="nowrap td-actions" data-label="Thao tác">
                   <div class="actions-row">
                     <a class="btn btn-outline btn-sm" href="/contracts/${c._id}">Chi tiết</a>
                     ${

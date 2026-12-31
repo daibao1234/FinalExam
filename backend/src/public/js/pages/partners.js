@@ -103,7 +103,7 @@
 
     partnersWrap.innerHTML = `
       <div class="table-wrap">
-        <table>
+        <table class="responsive-table">
           <thead>
             <tr>
               <th>Công ty đối tác</th>
@@ -126,7 +126,7 @@
                     : '<span class="badge badge-draft"><span class="badge-dot"></span>Chưa có HĐ</span>';
                 return `
                   <tr>
-                    <td style="min-width:210px">
+                    <td style="min-width:210px" data-label="Đối tác">
                       <div class="cell-flex">
                         ${CD.avatarHtml(p.companyName, true)}
                         <div>
@@ -135,18 +135,18 @@
                         </div>
                       </div>
                     </td>
-                    <td class="nowrap">
+                    <td class="nowrap" data-label="MST & Liên hệ">
                       <div class="cell-main">${CD.escapeHtml(p.taxCode)}</div>
                       <div class="cell-sub">${CD.escapeHtml(p.contactPerson)} · ${CD.escapeHtml(p.phone)}</div>
                     </td>
-                    <td class="nowrap"><strong>${p.contractCount || 0}</strong> hợp đồng</td>
-                    <td class="nowrap"><strong>${CD.formatVND(p.totalContractValue || 0)}</strong></td>
-                    <td class="nowrap">${coopBadge}</td>
-                    <td class="nowrap">
+                    <td class="nowrap" data-label="Số hợp đồng"><strong>${p.contractCount || 0}</strong> hợp đồng</td>
+                    <td class="nowrap" data-label="Tổng giá trị"><strong>${CD.formatVND(p.totalContractValue || 0)}</strong></td>
+                    <td class="nowrap" data-label="Trạng thái">${coopBadge}</td>
+                    <td class="nowrap" data-label="Phụ trách">
                       <div class="cell-main">${CD.escapeHtml(p.assignedStaffId?.name || '—')}</div>
                       <div class="cell-sub">KH: ${CD.escapeHtml(p.customerUserId?.name || '—')}</div>
                     </td>
-                    <td class="nowrap">
+                    <td class="nowrap td-actions" data-label="Thao tác">
                       <div class="actions-row">
                         <button type="button" class="btn btn-outline btn-sm" data-view-partner="${p._id}">Chi tiết</button>
                         <button type="button" class="btn btn-outline btn-sm" data-edit-partner="${p._id}">Sửa</button>
@@ -237,7 +237,7 @@
 
     usersWrap.innerHTML = `
       <div class="table-wrap">
-        <table>
+        <table class="responsive-table">
           <thead>
             <tr>
               <th>Người dùng</th>
@@ -252,7 +252,7 @@
               .map(
                 (u) => `
               <tr>
-                <td>
+                <td data-label="Người dùng">
                   <div class="cell-flex">
                     ${CD.avatarHtml(u.name, true)}
                     <div>
@@ -261,14 +261,14 @@
                     </div>
                   </div>
                 </td>
-                <td class="nowrap"><span class="badge badge-version">${CD.escapeHtml(CD.roleLabel(u.role))}</span></td>
-                <td class="nowrap">${
+                <td class="nowrap" data-label="Vai trò"><span class="badge badge-version">${CD.escapeHtml(CD.roleLabel(u.role))}</span></td>
+                <td class="nowrap" data-label="Trạng thái">${
                   u.isActive
                     ? '<span class="badge badge-active"><span class="badge-dot"></span>Hoạt động</span>'
                     : '<span class="badge badge-expired"><span class="badge-dot"></span>Đã khóa</span>'
                 }</td>
-                <td class="nowrap">${CD.formatDate(u.createdAt)}</td>
-                <td class="nowrap">
+                <td class="nowrap" data-label="Ngày tạo">${CD.formatDate(u.createdAt)}</td>
+                <td class="nowrap td-actions" data-label="Thao tác">
                   ${
                     u._id === window.CDCurrentUser?._id
                       ? '<span class="cell-sub">Tài khoản hiện tại</span>'
