@@ -4,30 +4,40 @@ block topbarActions
   button#btn-new-contract.btn.btn-primary.btn-sm(type="button") + Soạn hợp đồng mới
 
 block content
-  .toolbar
-    input#filter-q.input.filter-input(type="search", placeholder="Tìm theo mã hợp đồng hoặc tiêu đề...")
-    select#filter-status.select.filter-select
-      option(value="") Tất cả trạng thái
-      option(value="DRAFT") Bản nháp (DRAFT)
-      option(value="PENDING_APPROVAL") Chờ duyệt (PENDING_APPROVAL)
-      option(value="ACTIVE") Đang hiệu lực (ACTIVE)
-      option(value="EXPIRING_SOON") Sắp hết hạn (EXPIRING_SOON)
-      option(value="EXPIRED") Đã hết hạn (EXPIRED)
-      option(value="TERMINATED") Đã thanh lý (TERMINATED)
-    select#filter-partner.select.filter-select
-      option(value="") Tất cả đối tác
-    button#btn-search-contracts.btn.btn-outline.btn-sm(type="button") Lọc
+  .page-intro
+    div
+      h2.page-intro-title Danh mục hợp đồng doanh nghiệp
+      p.page-intro-sub Tìm kiếm, lọc trạng thái, theo dõi phiên bản và phê duyệt hồ sơ hợp đồng tập trung.
+
+  .filter-card
+    .toolbar
+      .search-box
+        span.search-icon
+          svg(width="16", height="16", viewBox="0 0 24 24", fill="none", stroke="currentColor", stroke-width="2.2", stroke-linecap="round", stroke-linejoin="round")
+            circle(cx="11", cy="11", r="8")
+            line(x1="21", y1="21", x2="16.65", y2="16.65")
+        input#filter-q.input(type="search", placeholder="Tìm theo mã hợp đồng hoặc tên hợp đồng...")
+      select#filter-status.select.filter-select
+        option(value="") Tất cả trạng thái
+        option(value="DRAFT") Bản nháp
+        option(value="PENDING_APPROVAL") Chờ duyệt
+        option(value="ACTIVE") Đang hiệu lực
+        option(value="EXPIRING_SOON") Sắp hết hạn
+        option(value="EXPIRED") Đã hết hạn
+        option(value="TERMINATED") Đã thanh lý
+      select#filter-partner.select.filter-select
+        option(value="") Tất cả đối tác
+      button#btn-search-contracts.btn.btn-primary.btn-sm(type="button") Lọc
+      button#btn-reset-contracts.btn.btn-outline.btn-sm(type="button") Đặt lại
 
   .card
     .card-header
-      h2.card-title Danh sách Hợp đồng
-      span#contracts-count.cell-sub
+      h3.card-title Danh sách hợp đồng
+      span#contracts-count.badge.badge-version 0 hợp đồng
     #contracts-table-wrap
-      .state-box
-        .spinner
-        div Đang tải...
+    #contracts-pagination.table-footer.hidden
 
-  //- Modal Tạo / Sửa Hợp đồng (có Auto-save localStorage gắn userId)
+  //- Modal Tạo / Sửa Hợp đồng (tích hợp Auto-save localStorage gắn userId)
   #contract-modal.modal-overlay
     .modal
       .modal-header
@@ -47,7 +57,7 @@ block content
               label(for="c-partnerId") Đối tác *
               select#c-partnerId.select(required)
             .form-group.full
-              label(for="c-title") Tiêu đề hợp đồng *
+              label(for="c-title") Tên / Tiêu đề hợp đồng *
               input#c-title.input(required, placeholder="Hợp đồng cung cấp dịch vụ...")
             .form-group
               label(for="c-value") Giá trị hợp đồng (VNĐ) *
@@ -66,4 +76,4 @@ block content
           button#btn-save-contract.btn.btn-primary(type="submit") Lưu bản nháp
 
 block scripts
-  script(src="/js/pages/contracts.js")
+  script(src="/js/pages/contracts.js?v=3")

@@ -1,3 +1,5 @@
+include partials/logo
+
 doctype html
 html(lang="vi")
   head
@@ -5,13 +7,14 @@ html(lang="vi")
     meta(name="viewport", content="width=device-width, initial-scale=1.0")
     meta(name="theme-color", content="#1d4ed8")
     link(rel="manifest", href="/manifest.webmanifest")
+    link(rel="icon", type="image/svg+xml", href="/icons/favicon.svg")
     link(rel="icon", type="image/png", href="/icons/icon-192.png")
     link(rel="apple-touch-icon", href="/icons/icon-192.png")
     title= title || 'Đăng nhập – Contract Desk'
     link(rel="preconnect", href="https://fonts.googleapis.com")
     link(rel="preconnect", href="https://fonts.gstatic.com", crossorigin)
     link(rel="stylesheet", href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap")
-    link(rel="stylesheet", href="/css/styles.css?v=2")
+    link(rel="stylesheet", href="/css/styles.css?v=3")
   body
     .login-page
       .login-ambient.login-ambient-1
@@ -19,11 +22,9 @@ html(lang="vi")
       .login-shell
         .login-hero
           .login-hero-top
-            .login-brand
-              .login-brand-mark CD
-              span.login-brand-name Contract Desk
+            +brandLogo('light', true)
             h1 Quản lý hợp đồng gọn gàng, minh bạch và đúng hạn.
-            p.login-hero-desc Không gian làm việc tập trung giúp doanh nghiệp, nhân viên phụ trách và đối tác theo dõi toàn bộ hồ sơ hợp đồng trên một nền tảng duy nhất.
+            p.login-hero-desc Nền tảng tập trung giúp doanh nghiệp, nhân viên phụ trách và đối tác theo dõi trọn vòng đời hợp đồng trên một không gian làm việc thống nhất.
 
           .login-preview-card(aria-hidden="true")
             .lp-head
@@ -44,45 +45,53 @@ html(lang="vi")
             li
               span.lf-dot
               div
-                strong Theo dõi trọn vòng đời
-                span Nắm bắt trạng thái hiệu lực, sắp hết hạn và từng phiên bản điều chỉnh.
+                strong Kiểm soát toàn bộ vòng đời
+                span Theo dõi trạng thái hiệu lực, cảnh báo sắp hết hạn và lịch sử phiên bản.
             li
               span.lf-dot
               div
                 strong Phê duyệt tập trung
-                span Gửi và xét duyệt yêu cầu gia hạn, điều chỉnh, thanh lý nhanh chóng.
+                span Xử lý yêu cầu gia hạn, điều chỉnh và thanh lý hợp đồng nhanh chóng.
             li
               span.lf-dot
               div
                 strong Nghiệm thu minh bạch
-                span Ghi nhận tiến độ bàn giao và xác nhận trực tiếp từ khách hàng.
+                span Ghi nhận mốc bàn giao rõ ràng và xác nhận trực tiếp từ khách hàng.
 
-          .login-hero-foot Sử dụng mọi lúc trên máy tính và điện thoại.
+          .login-hero-foot Đồng bộ thời gian thực trên máy tính và thiết bị di động.
 
         .login-form-wrap
           .login-form-inner
             .login-mobile-brand
-              .login-brand-mark.sm CD
-              span.login-brand-name.dark Contract Desk
+              +brandLogo('dark', true)
 
             h2.login-heading Đăng nhập
-            p.login-subheading Chào mừng bạn quay lại. Vui lòng nhập thông tin tài khoản để tiếp tục.
+            p.login-subheading Chào mừng bạn quay lại. Nhập thông tin tài khoản để truy cập hệ thống.
 
             #login-error.alert.alert-danger.hidden(role="alert")
 
             form#login-form(novalidate)
               .form-group.login-field
                 label(for="email") Email
-                input#email.input.login-input(
-                  type="email",
-                  placeholder="tenban@congty.vn",
-                  required,
-                  autocomplete="username"
-                )
+                .input-icon-wrap
+                  span.input-lead-icon
+                    svg(width="17", height="17", viewBox="0 0 24 24", fill="none", stroke="currentColor", stroke-width="2", stroke-linecap="round", stroke-linejoin="round")
+                      rect(x="2", y="4", width="20", height="16", rx="2")
+                      path(d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7")
+                  input#email.input.login-input(
+                    type="email",
+                    placeholder="tenban@congty.vn",
+                    required,
+                    autocomplete="username"
+                  )
 
               .form-group.login-field
                 label(for="password") Mật khẩu
-                .password-input-wrap
+                .input-icon-wrap.has-trail
+                  span.input-lead-icon
+                    svg(width="17", height="17", viewBox="0 0 24 24", fill="none", stroke="currentColor", stroke-width="2", stroke-linecap="round", stroke-linejoin="round")
+                      rect(x="3", y="11", width="18", height="11", rx="2", ry="2")
+                      path(d="M7 11V7a5 5 0 0 1 10 0v4")
                   input#password.input.login-input(
                     type="password",
                     placeholder="Nhập mật khẩu",
@@ -109,6 +118,6 @@ html(lang="vi")
             p.login-copyright © 2026 Contract Desk · Bảo mật & đồng bộ thời gian thực
 
     #toast-container.toast-container
-    script(src="/js/api.js")
-    script(src="/js/pwa.js")
-    script(src="/js/pages/login.js")
+    script(src="/js/api.js?v=3")
+    script(src="/js/pwa.js?v=3")
+    script(src="/js/pages/login.js?v=3")

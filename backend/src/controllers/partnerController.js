@@ -44,7 +44,39 @@ const listPartners = asyncHandler(async (req, res) => {
     .populate('assignedStaffId', 'name email role isActive')
     .sort({ createdAt: -1 });
 
-  return sendSuccess(res, partners);
+  const partnerIds = partners.map((p) => p._id);
+  const statsAgg =
+    partnerIds.length > 0
+      ? await Contract.aggregate([
+          { $match: { partnerId: { $in: partnerIds } } },
+          {
+            $group: {
+              _id: '$partnerId',
+              contractCount: { $sum: 1 },
+              totalContractValue: { $sum: '$value' },
+              activeContractCount: {
+                $sum: {
+                  $cond: [{ $in: ['$status', ['ACTIVE', 'EXPIRING_SOON']] }, 1, 0],
+                },
+              },
+            },
+          },
+        ])
+      : [];
+
+  const statsMap = new Map(statsAgg.map((row) => [String(row._id), row]));
+  const enriched = partners.map((p) => {
+    const obj = p.toJSON();
+    const s = statsMap.get(String(p._id));
+    return {
+      ...obj,
+      contractCount: s?.contractCount || 0,
+      activeContractCount: s?.activeContractCount || 0,
+      totalContractValue: s?.totalContractValue || 0,
+    };
+  });
+
+  return sendSuccess(res, enriched);
 });
 
 const createPartner = asyncHandler(async (req, res) => {

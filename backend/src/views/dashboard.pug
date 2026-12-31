@@ -1,15 +1,11 @@
 extends layouts/main
 
 block topbarActions
-  a.btn.btn-outline.btn-sm(href="/requests") Xem yêu cầu chờ duyệt
-  a.btn.btn-primary.btn-sm(href="/contracts") Quản lý hợp đồng
+  a.btn.btn-outline.btn-sm(href="/requests") Yêu cầu chờ duyệt
+  a.btn.btn-primary.btn-sm(href="/contracts") + Tạo hợp đồng
 
 block content
   #dashboard-root
-    .card
-      .state-box
-        .spinner
-        div Đang tải thống kê...
 
 block scripts
-  script(src="/js/pages/dashboard.js")
+  script(src="/js/pages/dashboard.js?v=3")

@@ -3,8 +3,12 @@
   let partners = [];
   let currentUser = null;
   let editingContractId = '';
+  let currentPage = 1;
+  let totalPages = 1;
+  let totalItems = 0;
 
   const wrap = document.getElementById('contracts-table-wrap');
+  const paginationEl = document.getElementById('contracts-pagination');
   const form = document.getElementById('contract-form');
   const draftBanner = document.getElementById('contract-draft-banner');
   const searchInput = document.getElementById('filter-q');
@@ -71,10 +75,32 @@
       .join('');
   }
 
+  function renderPagination() {
+    if (totalItems === 0) {
+      paginationEl.classList.add('hidden');
+      return;
+    }
+    paginationEl.classList.remove('hidden');
+    paginationEl.innerHTML = `
+      <span class="cell-sub">Trang <strong>${currentPage}</strong> / ${totalPages} · Tổng <strong>${totalItems}</strong> hợp đồng</span>
+      <div class="pagination">
+        <button type="button" class="btn btn-outline btn-sm" id="btn-prev-page" ${currentPage <= 1 ? 'disabled' : ''}>← Trước</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-next-page" ${currentPage >= totalPages ? 'disabled' : ''}>Sau →</button>
+      </div>`;
+
+    document.getElementById('btn-prev-page')?.addEventListener('click', () => {
+      if (currentPage > 1) loadContracts(currentPage - 1);
+    });
+    document.getElementById('btn-next-page')?.addEventListener('click', () => {
+      if (currentPage < totalPages) loadContracts(currentPage + 1);
+    });
+  }
+
   function render() {
-    document.getElementById('contracts-count').textContent = `${contracts.length} hợp đồng`;
+    document.getElementById('contracts-count').textContent = `${totalItems} hợp đồng`;
     if (contracts.length === 0) {
       wrap.innerHTML = CD.renderEmpty('Không tìm thấy hợp đồng phù hợp', 'Thử thay đổi từ khóa hoặc bộ lọc trạng thái.');
+      renderPagination();
       return;
     }
 
@@ -83,8 +109,10 @@
         <table>
           <thead>
             <tr>
-              <th>Hợp đồng</th>
-              <th>Đối tác & Phụ trách</th>
+              <th>Mã HĐ</th>
+              <th>Tên hợp đồng</th>
+              <th>Đối tác</th>
+              <th>Nhân viên phụ trách</th>
               <th>Giá trị</th>
               <th>Thời hạn</th>
               <th>Phiên bản</th>
@@ -97,27 +125,28 @@
               .map(
                 (c) => `
               <tr>
-                <td>
-                  <a href="/contracts/${c._id}" class="cell-main">${CD.escapeHtml(c.contractCode)}</a>
-                  <div class="cell-sub">${CD.escapeHtml(c.title)}</div>
+                <td class="code-cell"><a href="/contracts/${c._id}" class="code-pill">${CD.escapeHtml(c.contractCode)}</a></td>
+                <td style="min-width:210px">
+                  <a href="/contracts/${c._id}" class="cell-main">${CD.escapeHtml(c.title)}</a>
                 </td>
-                <td>
+                <td style="min-width:170px">
                   <div class="cell-flex">
                     ${CD.avatarHtml(c.partnerId?.companyName || 'DT', true)}
-                    <div>
-                      <div class="cell-main">${CD.escapeHtml(c.partnerId?.companyName || '—')}</div>
-                      <div class="cell-sub">${CD.escapeHtml(c.assignedStaffId?.name || '—')}</div>
-                    </div>
+                    <div class="cell-main">${CD.escapeHtml(c.partnerId?.companyName || '—')}</div>
                   </div>
                 </td>
-                <td>${CD.formatVND(c.value)}</td>
-                <td>
+                <td class="nowrap">
+                  <div>${CD.escapeHtml(c.assignedStaffId?.name || '—')}</div>
+                  <div class="cell-sub">${CD.escapeHtml(c.assignedStaffId?.email || '')}</div>
+                </td>
+                <td class="nowrap"><strong>${CD.formatVND(c.value)}</strong></td>
+                <td class="nowrap">
                   <div>${CD.formatDate(c.startDate)}</div>
                   <div class="cell-sub">→ ${CD.formatDate(c.endDate)}</div>
                 </td>
-                <td><span class="badge badge-version">v${c.version || 1}</span></td>
-                <td>${CD.statusBadge(c.status)}</td>
-                <td>
+                <td class="nowrap"><span class="badge badge-version">v${c.version || 1}</span></td>
+                <td class="nowrap">${CD.statusBadge(c.status)}</td>
+                <td class="nowrap">
                   <div class="actions-row">
                     <a class="btn btn-outline btn-sm" href="/contracts/${c._id}">Chi tiết</a>
                     ${
@@ -141,6 +170,7 @@
     wrap.querySelectorAll('[data-del]').forEach((btn) => {
       btn.addEventListener('click', () => handleDelete(btn.dataset.del));
     });
+    renderPagination();
   }
 
   function openNewModal() {
@@ -196,15 +226,17 @@
     try {
       await CD.apiFetch(`/api/contracts/${id}`, { method: 'DELETE' });
       CD.showToast('Đã xóa bản nháp hợp đồng.', 'success');
-      await loadContracts();
+      await loadContracts(currentPage);
     } catch (err) {
       CD.showToast(err.message, 'error');
     }
   }
 
-  async function loadContracts() {
-    wrap.innerHTML = CD.renderLoading('Đang tải hợp đồng...');
+  async function loadContracts(page = 1) {
+    wrap.innerHTML = CD.renderSkeleton('table');
     const params = new URLSearchParams();
+    params.set('page', String(page));
+    params.set('limit', '10');
     if (searchInput.value.trim()) params.set('q', searchInput.value.trim());
     if (statusSelect.value) params.set('status', statusSelect.value);
     if (partnerSelect.value) params.set('partnerId', partnerSelect.value);
@@ -212,6 +244,9 @@
     try {
       const data = await CD.apiFetch(`/api/contracts?${params.toString()}`);
       contracts = data?.items || [];
+      currentPage = data?.page || 1;
+      totalPages = data?.totalPages || 1;
+      totalItems = data?.total || contracts.length;
       render();
     } catch (err) {
       wrap.innerHTML = CD.renderError(err.message, 'onclick="window.__reloadContracts()"');
@@ -231,15 +266,21 @@
       CD.showToast(err.message, 'error');
     }
 
-    await loadContracts();
+    await loadContracts(1);
   }
 
   document.getElementById('btn-new-contract').addEventListener('click', openNewModal);
-  document.getElementById('btn-search-contracts').addEventListener('click', loadContracts);
-  statusSelect.addEventListener('change', loadContracts);
-  partnerSelect.addEventListener('change', loadContracts);
+  document.getElementById('btn-search-contracts').addEventListener('click', () => loadContracts(1));
+  document.getElementById('btn-reset-contracts').addEventListener('click', () => {
+    searchInput.value = '';
+    statusSelect.value = '';
+    partnerSelect.value = '';
+    loadContracts(1);
+  });
+  statusSelect.addEventListener('change', () => loadContracts(1));
+  partnerSelect.addEventListener('change', () => loadContracts(1));
   searchInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') loadContracts();
+    if (e.key === 'Enter') loadContracts(1);
   });
 
   form.addEventListener('submit', async (e) => {
@@ -261,7 +302,7 @@
         editingContractId ? 'Đã cập nhật bản nháp hợp đồng.' : 'Đã tạo bản nháp hợp đồng mới.',
         'success'
       );
-      await loadContracts();
+      await loadContracts(1);
     } catch (err) {
       CD.showToast(err.message, 'error');
     } finally {
@@ -269,6 +310,6 @@
     }
   });
 
-  window.__reloadContracts = loadContracts;
+  window.__reloadContracts = () => loadContracts(currentPage);
   CDInitPage(['ADMIN', 'STAFF', 'CUSTOMER'], init);
 })();

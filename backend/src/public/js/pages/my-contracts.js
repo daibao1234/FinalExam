@@ -170,26 +170,30 @@
   function renderKpis(summary) {
     const k = summary.kpis;
     kpiRoot.innerHTML = `
-      <div class="kpi-card kpi-accent-blue">
+      <div class="kpi-card kpi-accent-blue animate-in" style="--delay:0ms">
         <div class="kpi-label">Hợp đồng của tôi</div>
-        <div class="kpi-value">${k.totalContracts}</div>
+        <div class="kpi-value" data-countup="${k.totalContracts}">0</div>
         <div class="kpi-sub">Đang hiệu lực: ${k.activeContracts}</div>
       </div>
-      <div class="kpi-card kpi-accent-orange">
+      <div class="kpi-card kpi-accent-orange animate-in" style="--delay:50ms">
         <div class="kpi-label">Sắp hết hạn (≤ 30 ngày)</div>
-        <div class="kpi-value">${k.expiringSoonContracts}</div>
+        <div class="kpi-value" data-countup="${k.expiringSoonContracts}">0</div>
         <div class="kpi-sub">Cần xem xét gia hạn</div>
       </div>
-      <div class="kpi-card kpi-accent-amber">
+      <div class="kpi-card kpi-accent-amber animate-in" style="--delay:100ms">
         <div class="kpi-label">Yêu cầu đang chờ duyệt</div>
-        <div class="kpi-value">${k.pendingRequests}</div>
+        <div class="kpi-value" data-countup="${k.pendingRequests}">0</div>
         <div class="kpi-sub">Đồng bộ trực tiếp với Mobile</div>
       </div>
-      <div class="kpi-card kpi-accent-green">
+      <div class="kpi-card kpi-accent-green animate-in" style="--delay:150ms">
         <div class="kpi-label">Bàn giao chờ xác nhận</div>
-        <div class="kpi-value">${k.submittedHandovers}</div>
-        <div class="kpi-sub">Vai trò: ${CD.escapeHtml(currentUser.role)}</div>
+        <div class="kpi-value" data-countup="${k.submittedHandovers}">0</div>
+        <div class="kpi-sub">Vai trò: ${CD.escapeHtml(CD.roleLabel(currentUser.role))}</div>
       </div>`;
+
+    kpiRoot.querySelectorAll('[data-countup]').forEach((el) => {
+      CD.animateCountUp(el, Number(el.dataset.countup), (v) => String(Math.round(v)));
+    });
   }
 
   function renderContracts() {
@@ -455,7 +459,7 @@
 
   async function loadAll() {
     grid.className = '';
-    grid.innerHTML = `<div class="card">${CD.renderLoading('Đang đồng bộ dữ liệu...')}</div>`;
+    grid.innerHTML = CD.renderSkeleton('cards');
     try {
       const [summary, reqData, pData] = await Promise.all([
         CD.apiFetch('/api/dashboard/summary'),

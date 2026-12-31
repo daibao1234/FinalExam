@@ -1,27 +1,40 @@
 extends layouts/main
 
+block topbarActions
+  button#btn-refresh-requests.btn.btn-outline.btn-sm(type="button") Làm mới
+
 block content
-  .toolbar
-    select#filter-req-status.select.filter-select
-      option(value="") Tất cả trạng thái
-      option(value="PENDING", selected) Chờ duyệt (PENDING)
-      option(value="APPROVED") Đã duyệt (APPROVED)
-      option(value="REJECTED") Đã từ chối (REJECTED)
-    select#filter-req-type.select.filter-select
-      option(value="") Tất cả loại yêu cầu
-      option(value="RENEW") Gia hạn (RENEW)
-      option(value="AMENDMENT") Điều chỉnh (AMENDMENT)
-      option(value="TERMINATE") Thanh lý (TERMINATE)
-    button#btn-refresh-requests.btn.btn-outline.btn-sm(type="button") Làm mới
+  .page-intro
+    div
+      h2.page-intro-title Hàng đợi phê duyệt yêu cầu
+      p.page-intro-sub Xét duyệt đề nghị gia hạn, điều chỉnh và thanh lý hợp đồng từ nhân viên phụ trách và khách hàng.
+
+  #req-kpis.kpi-grid
+
+  .filter-card
+    .toolbar
+      .search-box
+        span.search-icon
+          svg(width="16", height="16", viewBox="0 0 24 24", fill="none", stroke="currentColor", stroke-width="2.2", stroke-linecap="round", stroke-linejoin="round")
+            circle(cx="11", cy="11", r="8")
+            line(x1="21", y1="21", x2="16.65", y2="16.65")
+        input#filter-req-q.input(type="search", placeholder="Tìm theo mã hợp đồng, người gửi hoặc nội dung...")
+      select#filter-req-status.select.filter-select
+        option(value="") Tất cả trạng thái
+        option(value="PENDING", selected) Chờ duyệt (PENDING)
+        option(value="APPROVED") Đã duyệt (APPROVED)
+        option(value="REJECTED") Đã từ chối (REJECTED)
+      select#filter-req-type.select.filter-select
+        option(value="") Tất cả loại yêu cầu
+        option(value="RENEW") Gia hạn (RENEW)
+        option(value="AMENDMENT") Điều chỉnh (AMENDMENT)
+        option(value="TERMINATE") Thanh lý (TERMINATE)
 
   .card
     .card-header
-      h2.card-title Hàng đợi yêu cầu thay đổi hợp đồng
-      span#requests-count.cell-sub
+      h3.card-title Danh sách yêu cầu thay đổi hợp đồng
+      span#requests-count.badge.badge-version 0 yêu cầu
     #requests-table-wrap
-      .state-box
-        .spinner
-        div Đang tải...
 
   //- Modal Xét duyệt yêu cầu
   #review-modal.modal-overlay
@@ -43,4 +56,4 @@ block content
           button#btn-submit-review.btn.btn-primary(type="submit") Xác nhận
 
 block scripts
-  script(src="/js/pages/requests.js")
+  script(src="/js/pages/requests.js?v=3")

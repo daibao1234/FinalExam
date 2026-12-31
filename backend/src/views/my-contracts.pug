@@ -15,21 +15,23 @@ block content
     button.tab-btn(type="button", data-tab="handovers") Bàn giao & Nghiệm thu
 
   #tab-my-contracts
-    .toolbar
-      input#my-search.input.filter-input(type="search", placeholder="Tìm mã hoặc tiêu đề hợp đồng...")
-      select#my-status.select.filter-select
-        option(value="") Tất cả trạng thái
-        option(value="DRAFT") Bản nháp
-        option(value="PENDING_APPROVAL") Chờ duyệt
-        option(value="ACTIVE") Đang hiệu lực
-        option(value="EXPIRING_SOON") Sắp hết hạn
-        option(value="EXPIRED") Đã hết hạn
-        option(value="TERMINATED") Đã thanh lý
+    .filter-card
+      .toolbar
+        .search-box
+          span.search-icon
+            svg(width="16", height="16", viewBox="0 0 24 24", fill="none", stroke="currentColor", stroke-width="2.2", stroke-linecap="round", stroke-linejoin="round")
+              circle(cx="11", cy="11", r="8")
+              line(x1="21", y1="21", x2="16.65", y2="16.65")
+          input#my-search.input(type="search", placeholder="Tìm mã hoặc tiêu đề hợp đồng...")
+        select#my-status.select.filter-select
+          option(value="") Tất cả trạng thái
+          option(value="DRAFT") Bản nháp
+          option(value="PENDING_APPROVAL") Chờ duyệt
+          option(value="ACTIVE") Đang hiệu lực
+          option(value="EXPIRING_SOON") Sắp hết hạn
+          option(value="EXPIRED") Đã hết hạn
+          option(value="TERMINATED") Đã thanh lý
     #my-contracts-grid.grid-3
-      .card
-        .state-box
-          .spinner
-          div Đang tải...
 
   #tab-my-requests.card.hidden
     .card-header
@@ -99,4 +101,4 @@ block content
           button#btn-save-er.btn.btn-primary(type="submit") Lưu thay đổi
 
 block scripts
-  script(src="/js/pages/my-contracts.js")
+  script(src="/js/pages/my-contracts.js?v=3")

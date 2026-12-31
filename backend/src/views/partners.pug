@@ -5,27 +5,66 @@ block topbarActions
   button#btn-add-user.btn.btn-outline.btn-sm(type="button") + Thêm tài khoản
 
 block content
+  .page-intro
+    div
+      h2.page-intro-title Quản lý Đối tác & Nhân sự
+      p.page-intro-sub Quản trị thông tin doanh nghiệp đối tác, theo dõi tổng giá trị giao dịch và phân quyền tài khoản hệ thống.
+
+  #partner-kpis.kpi-grid
+
   .tabs
     button.tab-btn.active(type="button", data-tab="partners") Danh mục Đối tác
-    button.tab-btn(type="button", data-tab="users") Tài khoản người dùng
+    button.tab-btn(type="button", data-tab="users") Tài khoản & Nhân viên
 
-  #tab-partners.card
-    .card-header
-      h2.card-title Danh sách Đối tác
-      span#partners-count.cell-sub
-    #partners-table-wrap
-      .state-box
-        .spinner
-        div Đang tải...
+  #tab-partners
+    .filter-card
+      .toolbar
+        .search-box
+          span.search-icon
+            svg(width="16", height="16", viewBox="0 0 24 24", fill="none", stroke="currentColor", stroke-width="2.2", stroke-linecap="round", stroke-linejoin="round")
+              circle(cx="11", cy="11", r="8")
+              line(x1="21", y1="21", x2="16.65", y2="16.65")
+          input#partner-search.input(type="search", placeholder="Tìm theo tên công ty, MST, người liên hệ...")
+        select#partner-status-filter.select.filter-select
+          option(value="") Tất cả trạng thái hợp tác
+          option(value="ACTIVE") Đang hợp tác (có HĐ hiệu lực)
+          option(value="HAS_CONTRACTS") Đã có hợp đồng
+          option(value="NEW") Chưa phát sinh HĐ
+    .card
+      .card-header
+        h3.card-title Danh sách Đối tác doanh nghiệp
+        span#partners-count.badge.badge-version 0 đối tác
+      #partners-table-wrap
 
-  #tab-users.card.hidden
-    .card-header
-      h2.card-title Danh sách Tài khoản
-      span#users-count.cell-sub
-    #users-table-wrap
-      .state-box
-        .spinner
-        div Đang tải...
+  #tab-users.hidden
+    .filter-card
+      .toolbar
+        .search-box
+          span.search-icon
+            svg(width="16", height="16", viewBox="0 0 24 24", fill="none", stroke="currentColor", stroke-width="2.2", stroke-linecap="round", stroke-linejoin="round")
+              circle(cx="11", cy="11", r="8")
+              line(x1="21", y1="21", x2="16.65", y2="16.65")
+          input#user-search.input(type="search", placeholder="Tìm theo họ tên hoặc email...")
+        select#user-role-filter.select.filter-select
+          option(value="") Tất cả vai trò
+          option(value="ADMIN") Quản trị viên (ADMIN)
+          option(value="STAFF") Nhân viên (STAFF)
+          option(value="CUSTOMER") Khách hàng (CUSTOMER)
+    .card
+      .card-header
+        h3.card-title Danh sách Tài khoản hệ thống
+        span#users-count.badge.badge-version 0 tài khoản
+      #users-table-wrap
+
+  //- Modal Chi tiết Đối tác
+  #partner-detail-modal.modal-overlay
+    .modal(style="max-width:680px")
+      .modal-header
+        h3#pd-title.modal-title Chi tiết đối tác
+        button.modal-close(type="button", data-close-modal="partner-detail-modal") ×
+      #pd-body.modal-body
+      .modal-footer
+        button.btn.btn-outline(type="button", data-close-modal="partner-detail-modal") Đóng
 
   //- Modal Tạo/Sửa Đối tác
   #partner-modal.modal-overlay
@@ -62,7 +101,7 @@ block content
           button.btn.btn-outline(type="button", data-close-modal="partner-modal") Hủy
           button#btn-save-partner.btn.btn-primary(type="submit") Lưu đối tác
 
-  //- Modal Tạo/Sửa User
+  //- Modal Tạo User
   #user-modal.modal-overlay
     .modal
       .modal-header
@@ -83,12 +122,12 @@ block content
             .form-group
               label(for="u-role") Vai trò *
               select#u-role.select(required)
-                option(value="STAFF") STAFF (Nhân viên phụ trách)
-                option(value="CUSTOMER") CUSTOMER (Khách hàng)
-                option(value="ADMIN") ADMIN (Quản trị viên)
+                option(value="STAFF") Nhân viên phụ trách (STAFF)
+                option(value="CUSTOMER") Khách hàng (CUSTOMER)
+                option(value="ADMIN") Quản trị viên (ADMIN)
         .modal-footer
           button.btn.btn-outline(type="button", data-close-modal="user-modal") Hủy
           button#btn-save-user.btn.btn-primary(type="submit") Tạo tài khoản
 
 block scripts
-  script(src="/js/pages/partners.js")
+  script(src="/js/pages/partners.js?v=3")

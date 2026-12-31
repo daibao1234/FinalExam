@@ -2,12 +2,16 @@
   let partners = [];
   let users = [];
 
+  const kpiRoot = document.getElementById('partner-kpis');
   const partnersWrap = document.getElementById('partners-table-wrap');
   const usersWrap = document.getElementById('users-table-wrap');
   const partnerForm = document.getElementById('partner-form');
   const userForm = document.getElementById('user-form');
+  const partnerSearch = document.getElementById('partner-search');
+  const partnerStatusFilter = document.getElementById('partner-status-filter');
+  const userSearch = document.getElementById('user-search');
+  const userRoleFilter = document.getElementById('user-role-filter');
 
-  // Tab switch
   document.querySelectorAll('.tab-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
@@ -17,6 +21,41 @@
       document.getElementById('tab-users').classList.toggle('hidden', tab !== 'users');
     });
   });
+
+  function renderKpis() {
+    const activePartners = partners.filter((p) => (p.activeContractCount || 0) > 0).length;
+    const totalTxValue = partners.reduce((sum, p) => sum + (p.totalContractValue || 0), 0);
+    const staffCount = users.filter((u) => u.role === 'STAFF').length;
+
+    kpiRoot.innerHTML = `
+      <div class="kpi-card kpi-accent-blue animate-in" style="--delay:0ms">
+        <div class="kpi-label">Tổng số đối tác</div>
+        <div class="kpi-value" data-countup="${partners.length}">0</div>
+        <div class="kpi-sub">Đang hợp tác hiệu lực: <strong>${activePartners}</strong></div>
+      </div>
+      <div class="kpi-card kpi-accent-green animate-in" style="--delay:50ms">
+        <div class="kpi-label">Tổng giá trị giao dịch</div>
+        <div class="kpi-value compact" data-countup-vnd="${totalTxValue}">0 ₫</div>
+        <div class="kpi-sub">Cộng dồn từ các hợp đồng thực tế</div>
+      </div>
+      <div class="kpi-card kpi-accent-indigo animate-in" style="--delay:100ms">
+        <div class="kpi-label">Tổng tài khoản</div>
+        <div class="kpi-value" data-countup="${users.length}">0</div>
+        <div class="kpi-sub">Hoạt động: ${users.filter((u) => u.isActive).length} tài khoản</div>
+      </div>
+      <div class="kpi-card kpi-accent-amber animate-in" style="--delay:150ms">
+        <div class="kpi-label">Nhân viên phụ trách</div>
+        <div class="kpi-value" data-countup="${staffCount}">0</div>
+        <div class="kpi-sub">Khách hàng: ${users.filter((u) => u.role === 'CUSTOMER').length} tài khoản</div>
+      </div>`;
+
+    kpiRoot.querySelectorAll('[data-countup]').forEach((el) => {
+      CD.animateCountUp(el, Number(el.dataset.countup), (v) => String(Math.round(v)));
+    });
+    kpiRoot.querySelectorAll('[data-countup-vnd]').forEach((el) => {
+      CD.animateCountUp(el, Number(el.dataset.countupVnd), (v) => CD.formatCompactVND(v));
+    });
+  }
 
   function populateUserDropdowns(selectedCustomerId = '', selectedStaffId = '') {
     const customers = users.filter((u) => u.role === 'CUSTOMER');
@@ -39,10 +78,26 @@
       .join('');
   }
 
+  function getFilteredPartners() {
+    const q = (partnerSearch.value || '').trim().toLowerCase();
+    const st = partnerStatusFilter.value;
+    return partners.filter((p) => {
+      if (q) {
+        const hay = `${p.companyName} ${p.taxCode} ${p.contactPerson} ${p.email} ${p.phone}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      if (st === 'ACTIVE' && (p.activeContractCount || 0) === 0) return false;
+      if (st === 'HAS_CONTRACTS' && (p.contractCount || 0) === 0) return false;
+      if (st === 'NEW' && (p.contractCount || 0) > 0) return false;
+      return true;
+    });
+  }
+
   function renderPartners() {
-    document.getElementById('partners-count').textContent = `${partners.length} đối tác`;
-    if (partners.length === 0) {
-      partnersWrap.innerHTML = CD.renderEmpty('Chưa có đối tác nào', 'Nhấn "+ Thêm đối tác" để tạo mới.');
+    const list = getFilteredPartners();
+    document.getElementById('partners-count').textContent = `${list.length} đối tác`;
+    if (list.length === 0) {
+      partnersWrap.innerHTML = CD.renderEmpty('Không tìm thấy đối tác phù hợp', 'Thử thay đổi từ khóa hoặc nhấn "+ Thêm đối tác" để tạo mới.');
       return;
     }
 
@@ -52,53 +107,62 @@
           <thead>
             <tr>
               <th>Công ty đối tác</th>
-              <th>MST</th>
-              <th>Liên hệ</th>
-              <th>Khách hàng (CUSTOMER)</th>
+              <th>MST & Liên hệ</th>
+              <th>Số HĐ</th>
+              <th>Tổng giá trị GD</th>
+              <th>Trạng thái hợp tác</th>
               <th>Phụ trách (STAFF)</th>
               <th>Thao tác</th>
             </tr>
           </thead>
           <tbody>
-            ${partners
-              .map(
-                (p) => `
-              <tr>
-                <td>
-                  <div class="cell-flex">
-                    ${CD.avatarHtml(p.companyName, true)}
-                    <div>
-                      <div class="cell-main">${CD.escapeHtml(p.companyName)}</div>
-                      <div class="cell-sub">${CD.escapeHtml(p.email)}</div>
-                    </div>
-                  </div>
-                </td>
-                <td>${CD.escapeHtml(p.taxCode)}</td>
-                <td>
-                  <div>${CD.escapeHtml(p.contactPerson)}</div>
-                  <div class="cell-sub">${CD.escapeHtml(p.phone)}</div>
-                </td>
-                <td>
-                  <div class="cell-main">${CD.escapeHtml(p.customerUserId?.name || '—')}</div>
-                  <div class="cell-sub">${CD.escapeHtml(p.customerUserId?.email || '')}</div>
-                </td>
-                <td>
-                  <div class="cell-main">${CD.escapeHtml(p.assignedStaffId?.name || '—')}</div>
-                  <div class="cell-sub">${CD.escapeHtml(p.assignedStaffId?.email || '')}</div>
-                </td>
-                <td>
-                  <div class="actions-row">
-                    <button type="button" class="btn btn-outline btn-sm" data-edit-partner="${p._id}">Sửa</button>
-                    <button type="button" class="btn btn-danger btn-sm" data-del-partner="${p._id}">Xóa</button>
-                  </div>
-                </td>
-              </tr>`
-              )
+            ${list
+              .map((p) => {
+                const coopBadge =
+                  (p.activeContractCount || 0) > 0
+                    ? '<span class="badge badge-active"><span class="badge-dot"></span>Đang hợp tác</span>'
+                    : (p.contractCount || 0) > 0
+                    ? '<span class="badge badge-pending"><span class="badge-dot"></span>Đang triển khai</span>'
+                    : '<span class="badge badge-draft"><span class="badge-dot"></span>Chưa có HĐ</span>';
+                return `
+                  <tr>
+                    <td style="min-width:210px">
+                      <div class="cell-flex">
+                        ${CD.avatarHtml(p.companyName, true)}
+                        <div>
+                          <div class="cell-main">${CD.escapeHtml(p.companyName)}</div>
+                          <div class="cell-sub">${CD.escapeHtml(p.email)}</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="nowrap">
+                      <div class="cell-main">${CD.escapeHtml(p.taxCode)}</div>
+                      <div class="cell-sub">${CD.escapeHtml(p.contactPerson)} · ${CD.escapeHtml(p.phone)}</div>
+                    </td>
+                    <td class="nowrap"><strong>${p.contractCount || 0}</strong> hợp đồng</td>
+                    <td class="nowrap"><strong>${CD.formatVND(p.totalContractValue || 0)}</strong></td>
+                    <td class="nowrap">${coopBadge}</td>
+                    <td class="nowrap">
+                      <div class="cell-main">${CD.escapeHtml(p.assignedStaffId?.name || '—')}</div>
+                      <div class="cell-sub">KH: ${CD.escapeHtml(p.customerUserId?.name || '—')}</div>
+                    </td>
+                    <td class="nowrap">
+                      <div class="actions-row">
+                        <button type="button" class="btn btn-outline btn-sm" data-view-partner="${p._id}">Chi tiết</button>
+                        <button type="button" class="btn btn-outline btn-sm" data-edit-partner="${p._id}">Sửa</button>
+                        <button type="button" class="btn btn-danger btn-sm" data-del-partner="${p._id}">Xóa</button>
+                      </div>
+                    </td>
+                  </tr>`;
+              })
               .join('')}
           </tbody>
         </table>
       </div>`;
 
+    partnersWrap.querySelectorAll('[data-view-partner]').forEach((btn) => {
+      btn.addEventListener('click', () => openPartnerDetail(btn.dataset.viewPartner));
+    });
     partnersWrap.querySelectorAll('[data-edit-partner]').forEach((btn) => {
       btn.addEventListener('click', () => openEditPartner(btn.dataset.editPartner));
     });
@@ -107,10 +171,67 @@
     });
   }
 
+  async function openPartnerDetail(id) {
+    const p = partners.find((item) => item._id === id);
+    if (!p) return;
+    document.getElementById('pd-title').textContent = p.companyName;
+    const body = document.getElementById('pd-body');
+    body.innerHTML = CD.renderLoading('Đang tải hồ sơ đối tác...');
+    CD.openModal('partner-detail-modal');
+
+    try {
+      const data = await CD.apiFetch(`/api/contracts?partnerId=${id}&limit=20`);
+      const list = data?.items || [];
+      const contractsHtml =
+        list.length === 0
+          ? CD.renderEmpty('Đối tác chưa có hợp đồng nào')
+          : `<div class="timeline">
+              ${list
+                .map(
+                  (c) => `
+                <a class="timeline-item" href="/contracts/${c._id}" style="display:block;text-decoration:none;color:inherit">
+                  <div class="timeline-head">
+                    <span class="code-pill">${CD.escapeHtml(c.contractCode)}</span>
+                    ${CD.statusBadge(c.status)}
+                  </div>
+                  <div class="cell-main">${CD.escapeHtml(c.title)}</div>
+                  <div class="cell-sub" style="margin-top:4px">${CD.formatVND(c.value)} · ${CD.formatDate(c.startDate)} → ${CD.formatDate(c.endDate)}</div>
+                </a>`
+                )
+                .join('')}
+            </div>`;
+
+      body.innerHTML = `
+        <div class="info-grid" style="margin-bottom:18px">
+          <div><div class="info-item-label">Mã số thuế</div><div class="info-item-value">${CD.escapeHtml(p.taxCode)}</div></div>
+          <div><div class="info-item-label">Người liên hệ</div><div class="info-item-value">${CD.escapeHtml(p.contactPerson)}</div></div>
+          <div><div class="info-item-label">Điện thoại</div><div class="info-item-value">${CD.escapeHtml(p.phone)}</div></div>
+          <div><div class="info-item-label">Email</div><div class="info-item-value">${CD.escapeHtml(p.email)}</div></div>
+          <div><div class="info-item-label">Nhân viên phụ trách</div><div class="info-item-value">${CD.escapeHtml(p.assignedStaffId?.name || '—')}</div></div>
+          <div><div class="info-item-label">Tổng giá trị giao dịch</div><div class="info-item-value" style="color:var(--primary)">${CD.formatVND(p.totalContractValue || 0)}</div></div>
+        </div>
+        <div class="info-item-label" style="margin-bottom:10px">Hợp đồng liên quan (${list.length})</div>
+        ${contractsHtml}`;
+    } catch (err) {
+      body.innerHTML = CD.renderError(err.message);
+    }
+  }
+
+  function getFilteredUsers() {
+    const q = (userSearch.value || '').trim().toLowerCase();
+    const role = userRoleFilter.value;
+    return users.filter((u) => {
+      if (role && u.role !== role) return false;
+      if (q && !`${u.name} ${u.email}`.toLowerCase().includes(q)) return false;
+      return true;
+    });
+  }
+
   function renderUsers() {
-    document.getElementById('users-count').textContent = `${users.length} tài khoản`;
-    if (users.length === 0) {
-      usersWrap.innerHTML = CD.renderEmpty('Chưa có tài khoản nào');
+    const list = getFilteredUsers();
+    document.getElementById('users-count').textContent = `${list.length} tài khoản`;
+    if (list.length === 0) {
+      usersWrap.innerHTML = CD.renderEmpty('Không tìm thấy tài khoản phù hợp');
       return;
     }
 
@@ -127,7 +248,7 @@
             </tr>
           </thead>
           <tbody>
-            ${users
+            ${list
               .map(
                 (u) => `
               <tr>
@@ -140,18 +261,18 @@
                     </div>
                   </div>
                 </td>
-                <td><span class="badge badge-version">${CD.escapeHtml(u.role)}</span></td>
-                <td>${
+                <td class="nowrap"><span class="badge badge-version">${CD.escapeHtml(CD.roleLabel(u.role))}</span></td>
+                <td class="nowrap">${
                   u.isActive
-                    ? '<span class="badge badge-active">Hoạt động</span>'
-                    : '<span class="badge badge-expired">Đã khóa</span>'
+                    ? '<span class="badge badge-active"><span class="badge-dot"></span>Hoạt động</span>'
+                    : '<span class="badge badge-expired"><span class="badge-dot"></span>Đã khóa</span>'
                 }</td>
-                <td>${CD.formatDate(u.createdAt)}</td>
-                <td>
+                <td class="nowrap">${CD.formatDate(u.createdAt)}</td>
+                <td class="nowrap">
                   ${
                     u._id === window.CDCurrentUser?._id
                       ? '<span class="cell-sub">Tài khoản hiện tại</span>'
-                      : `<button type="button" class="btn btn-outline btn-sm" data-toggle-user="${u._id}" data-next-active="${!u.isActive}">${u.isActive ? 'Khóa' : 'Mở khóa'}</button>`
+                      : `<button type="button" class="btn btn-outline btn-sm" data-toggle-user="${u._id}" data-next-active="${!u.isActive}">${u.isActive ? 'Khóa tài khoản' : 'Mở khóa'}</button>`
                   }
                 </td>
               </tr>`
@@ -216,8 +337,8 @@
   }
 
   async function loadAll() {
-    partnersWrap.innerHTML = CD.renderLoading('Đang tải đối tác...');
-    usersWrap.innerHTML = CD.renderLoading('Đang tải tài khoản...');
+    partnersWrap.innerHTML = CD.renderSkeleton('table');
+    usersWrap.innerHTML = CD.renderSkeleton('table');
     try {
       const [pData, uData] = await Promise.all([
         CD.apiFetch('/api/partners'),
@@ -225,6 +346,7 @@
       ]);
       partners = pData || [];
       users = uData || [];
+      renderKpis();
       renderPartners();
       renderUsers();
     } catch (err) {
@@ -232,6 +354,11 @@
       usersWrap.innerHTML = CD.renderError(err.message);
     }
   }
+
+  partnerSearch.addEventListener('input', renderPartners);
+  partnerStatusFilter.addEventListener('change', renderPartners);
+  userSearch.addEventListener('input', renderUsers);
+  userRoleFilter.addEventListener('change', renderUsers);
 
   document.getElementById('btn-add-partner').addEventListener('click', openCreatePartner);
   document.getElementById('btn-add-user').addEventListener('click', () => {

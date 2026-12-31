@@ -108,9 +108,46 @@
     return btns.join('');
   }
 
+  function buildLifecycleStepper(status) {
+    const endStep =
+      status === 'TERMINATED'
+        ? { key: 'TERMINATED', label: 'Đã thanh lý' }
+        : status === 'EXPIRED'
+        ? { key: 'EXPIRED', label: 'Đã hết hạn' }
+        : { key: 'EXPIRING_SOON', label: 'Sắp hết hạn' };
+
+    const steps = [
+      { key: 'DRAFT', label: 'Bản nháp' },
+      { key: 'PENDING_APPROVAL', label: 'Chờ duyệt' },
+      { key: 'ACTIVE', label: 'Đang hiệu lực' },
+      endStep,
+    ];
+
+    const currentIndex = Math.max(
+      0,
+      steps.findIndex((s) => s.key === status)
+    );
+
+    return `
+      <div class="lifecycle-stepper" aria-label="Vòng đời hợp đồng">
+        ${steps
+          .map((step, idx) => {
+            const cls = idx < currentIndex ? 'done' : idx === currentIndex ? 'current' : '';
+            const marker = idx < currentIndex ? '✓' : String(idx + 1);
+            return `
+              <div class="step-node ${cls}">
+                <div class="step-circle">${marker}</div>
+                <div class="step-label">${CD.escapeHtml(step.label)}</div>
+              </div>`;
+          })
+          .join('')}
+      </div>`;
+  }
+
   function render() {
     const handovers = contract.handovers || [];
     const requests = contract.requests || [];
+    const confirmedCount = handovers.filter((h) => h.status === 'CONFIRMED_BY_CUSTOMER').length;
 
     const handoverHtml =
       handovers.length === 0
@@ -170,19 +207,21 @@
           </div>`;
 
     root.innerHTML = `
-      <div class="card" style="margin-bottom:20px">
+      <div class="card animate-in" style="margin-bottom:20px">
         <div class="card-body">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap">
             <div>
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
-                <span style="font-size:12px;font-weight:700;color:var(--primary)">${CD.escapeHtml(contract.contractCode)}</span>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+                <span class="code-pill">${CD.escapeHtml(contract.contractCode)}</span>
                 ${CD.statusBadge(contract.status)}
                 <span class="badge badge-version">Phiên bản v${contract.version || 1}</span>
               </div>
-              <h2 style="margin:0;font-size:22px">${CD.escapeHtml(contract.title)}</h2>
+              <h2 style="margin:0;font-size:22px;letter-spacing:-0.02em">${CD.escapeHtml(contract.title)}</h2>
+              <div class="cell-sub" style="margin-top:4px">Tạo ngày ${CD.formatDate(contract.createdAt)} · Cập nhật ${CD.formatRelativeTime(contract.updatedAt)} · Nghiệm thu: ${confirmedCount}/${handovers.length} mốc</div>
             </div>
             <div class="actions-row">${buildActionButtons()}</div>
           </div>
+          ${buildLifecycleStepper(contract.status)}
           ${
             contract.rejectionReason
               ? `<div class="alert alert-danger" style="margin-top:16px;margin-bottom:0">

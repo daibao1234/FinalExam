@@ -3,8 +3,8 @@
   const USER_KEY = 'contractdesk_user';
 
   const AVATAR_COLORS = [
-    '#2563eb', '#0891b2', '#059669', '#d97706',
-    '#7c3aed', '#db2777', '#dc2626', '#0f766e',
+    '#1d4ed8', '#0891b2', '#059669', '#d97706',
+    '#4f46e5', '#be185d', '#e11d48', '#0f766e',
   ];
 
   const STATUS_LABELS = {
@@ -18,7 +18,7 @@
     APPROVED: 'Đã duyệt',
     REJECTED: 'Từ chối',
     IN_PROGRESS: 'Đang thực hiện',
-    SUBMITTED: 'Đã gửi xác nhận',
+    SUBMITTED: 'Chờ khách XN',
     CONFIRMED_BY_CUSTOMER: 'Khách đã xác nhận',
   };
 
@@ -26,6 +26,12 @@
     RENEW: 'Gia hạn',
     AMENDMENT: 'Điều chỉnh',
     TERMINATE: 'Thanh lý',
+  };
+
+  const ROLE_LABELS = {
+    ADMIN: 'Quản trị viên',
+    STAFF: 'Nhân viên phụ trách',
+    CUSTOMER: 'Khách hàng',
   };
 
   function getToken() {
@@ -47,7 +53,6 @@
   }
 
   function clearSession() {
-    // CHỈ xóa sessionStorage (token đăng nhập); GIỮ NGUYÊN localStorage nháp form theo userId!
     sessionStorage.removeItem(TOKEN_KEY);
     sessionStorage.removeItem(USER_KEY);
   }
@@ -114,11 +119,50 @@
     }).format(num);
   }
 
+  function formatCompactVND(amount) {
+    const num = Number(amount) || 0;
+    if (num >= 1_000_000_000) {
+      return `${(num / 1_000_000_000).toFixed(2).replace(/\.00$/, '')} tỷ ₫`;
+    }
+    if (num >= 1_000_000) {
+      return `${(num / 1_000_000).toFixed(1).replace(/\.0$/, '')} tr ₫`;
+    }
+    return formatVND(num);
+  }
+
   function formatDate(dateStr) {
     if (!dateStr) return '—';
     const d = new Date(dateStr);
     if (Number.isNaN(d.getTime())) return '—';
     return d.toLocaleDateString('vi-VN');
+  }
+
+  function formatDateTime(dateStr) {
+    if (!dateStr) return '—';
+    const d = new Date(dateStr);
+    if (Number.isNaN(d.getTime())) return '—';
+    return d.toLocaleString('vi-VN', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+  }
+
+  function formatRelativeTime(dateStr) {
+    if (!dateStr) return '—';
+    const d = new Date(dateStr);
+    if (Number.isNaN(d.getTime())) return '—';
+    const diffMs = Date.now() - d.getTime();
+    const diffMin = Math.floor(diffMs / 60000);
+    if (diffMin < 1) return 'Vừa xong';
+    if (diffMin < 60) return `${diffMin} phút trước`;
+    const diffHr = Math.floor(diffMin / 60);
+    if (diffHr < 24) return `${diffHr} giờ trước`;
+    const diffDay = Math.floor(diffHr / 24);
+    if (diffDay < 7) return `${diffDay} ngày trước`;
+    return formatDate(dateStr);
   }
 
   function toInputDate(dateStr) {
@@ -131,11 +175,15 @@
   function statusBadge(status) {
     const key = String(status || '').toLowerCase();
     const label = STATUS_LABELS[status] || status || '—';
-    return `<span class="badge badge-${escapeHtml(key)}">${escapeHtml(label)}</span>`;
+    return `<span class="badge badge-${escapeHtml(key)}"><span class="badge-dot"></span>${escapeHtml(label)}</span>`;
   }
 
   function requestTypeLabel(type) {
     return REQUEST_TYPE_LABELS[type] || type || '—';
+  }
+
+  function roleLabel(role) {
+    return ROLE_LABELS[role] || role || '—';
   }
 
   function initialsOf(name) {
@@ -177,30 +225,112 @@
     toast.textContent = message;
     container.appendChild(toast);
     setTimeout(() => {
-      toast.remove();
-    }, 3500);
+      toast.classList.add('toast-leave');
+      setTimeout(() => toast.remove(), 220);
+    }, 3400);
   }
 
   function renderLoading(message = 'Đang tải dữ liệu...') {
     return `<div class="state-box"><div class="spinner"></div><div>${escapeHtml(message)}</div></div>`;
   }
 
+  function renderSkeleton(type = 'table') {
+    if (type === 'dashboard') {
+      return `
+        <div class="kpi-grid kpi-grid-6">
+          ${Array.from({ length: 6 })
+            .map(
+              () => `
+            <div class="kpi-card">
+              <div class="skeleton" style="height:14px;width:55%"></div>
+              <div class="skeleton" style="height:32px;width:45%;margin-top:8px"></div>
+              <div class="skeleton" style="height:12px;width:75%;margin-top:6px"></div>
+            </div>`
+            )
+            .join('')}
+        </div>
+        <div class="grid-2">
+          <div class="card"><div class="card-body"><div class="skeleton" style="height:220px"></div></div></div>
+          <div class="card"><div class="card-body"><div class="skeleton" style="height:220px"></div></div></div>
+        </div>`;
+    }
+    if (type === 'cards') {
+      return `
+        <div class="grid-3">
+          ${Array.from({ length: 3 })
+            .map(
+              () => `
+            <div class="card"><div class="card-body" style="display:flex;flex-direction:column;gap:12px">
+              <div class="skeleton" style="height:16px;width:45%"></div>
+              <div class="skeleton" style="height:20px;width:85%"></div>
+              <div class="skeleton" style="height:48px;width:100%"></div>
+              <div class="skeleton" style="height:34px;width:100%"></div>
+            </div></div>`
+            )
+            .join('')}
+        </div>`;
+    }
+    return `
+      <div style="padding:18px 20px;display:flex;flex-direction:column;gap:12px">
+        ${Array.from({ length: 5 })
+          .map(
+            () => `
+          <div style="display:grid;grid-template-columns:1fr 2fr 1fr 1fr;gap:14px;align-items:center">
+            <div class="skeleton" style="height:16px"></div>
+            <div class="skeleton" style="height:16px"></div>
+            <div class="skeleton" style="height:16px"></div>
+            <div class="skeleton" style="height:26px;border-radius:999px"></div>
+          </div>`
+          )
+          .join('')}
+      </div>`;
+  }
+
+  function animateCountUp(el, targetValue, formatter = (v) => String(Math.round(v))) {
+    if (!el) return;
+    const end = Number(targetValue) || 0;
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || end === 0) {
+      el.textContent = formatter(end);
+      return;
+    }
+    const duration = 680;
+    const startTime = performance.now();
+    function step(now) {
+      const progress = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = formatter(end * eased);
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        el.textContent = formatter(end);
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
   function renderEmpty(title, subtitle = '') {
     return `
       <div class="state-box">
+        <div class="empty-icon-wrap">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+          </svg>
+        </div>
         <div class="state-title">${escapeHtml(title)}</div>
-        <div>${escapeHtml(subtitle)}</div>
+        <div class="cell-sub">${escapeHtml(subtitle)}</div>
       </div>`;
   }
 
   function renderError(message, retryAttr = '') {
     const retryBtn = retryAttr
-      ? `<button type="button" class="btn btn-outline btn-sm" style="margin-top:12px" ${retryAttr}>Thử lại</button>`
+      ? `<button type="button" class="btn btn-outline btn-sm" style="margin-top:14px" ${retryAttr}>Thử lại</button>`
       : '';
     return `
       <div class="state-box">
         <div class="state-title" style="color:var(--danger)">Không thể tải dữ liệu</div>
-        <div>${escapeHtml(message)}</div>
+        <div class="cell-sub">${escapeHtml(message)}</div>
         ${retryBtn}
       </div>`;
   }
@@ -208,13 +338,13 @@
   function setButtonLoading(btn, isLoading, loadingText = 'Đang xử lý...') {
     if (!btn) return;
     if (isLoading) {
-      btn.dataset.originalText = btn.textContent;
+      btn.dataset.originalHtml = btn.innerHTML;
       btn.disabled = true;
-      btn.textContent = loadingText;
+      btn.innerHTML = `<span class="btn-spinner"></span><span>${escapeHtml(loadingText)}</span>`;
     } else {
       btn.disabled = false;
-      if (btn.dataset.originalText) {
-        btn.textContent = btn.dataset.originalText;
+      if (btn.dataset.originalHtml) {
+        btn.innerHTML = btn.dataset.originalHtml;
       }
     }
   }
@@ -238,14 +368,20 @@
     apiFetch,
     escapeHtml,
     formatVND,
+    formatCompactVND,
     formatDate,
+    formatDateTime,
+    formatRelativeTime,
     toInputDate,
     statusBadge,
     requestTypeLabel,
+    roleLabel,
     STATUS_LABELS,
     avatarHtml,
     showToast,
     renderLoading,
+    renderSkeleton,
+    animateCountUp,
     renderEmpty,
     renderError,
     setButtonLoading,
