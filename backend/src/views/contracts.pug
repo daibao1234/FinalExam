@@ -1,7 +1,10 @@
 extends layouts/main
 
 block topbarActions
-  button#btn-new-contract.btn.btn-primary.btn-sm(type="button") + Soạn hợp đồng mới
+  button#btn-new-contract.btn.btn-primary.btn-sm(type="button")
+    span +
+    span.hide-on-mobile Soạn hợp đồng mới
+    span.show-on-mobile Tạo mới
 
 block content
   .page-intro

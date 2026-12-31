@@ -1810,6 +1810,7 @@ tbody tr:hover { background: #f6f9ff; }
 .info-item-value { font-size: 14px; font-weight: 600; margin-top: 2px; color: var(--text); word-break: break-word; }
 .pre-wrap { white-space: pre-wrap; line-height: 1.65; color: var(--text-secondary); margin: 0; }
 .hidden { display: none !important; }
+.show-on-mobile { display: none; }
 
 .btn-pwa-sidebar {
   background: linear-gradient(135deg, rgba(59, 130, 246, 0.28), rgba(14, 165, 233, 0.2));
@@ -1901,6 +1902,7 @@ tbody tr:hover { background: #f6f9ff; }
 /* Mobile Card Tables, Uniform 2-Col KPIs & Bottom-Sheet Modals */
 @media (max-width: 720px) {
   .hide-on-mobile { display: none !important; }
+  .show-on-mobile { display: inline !important; }
 
   /* Prevent iOS/Android auto-zoom on focus & standardize touch height */
   .input, .select, .textarea {
@@ -2066,6 +2068,15 @@ tbody tr:hover { background: #f6f9ff; }
   table.responsive-table td .cell-flex {
     justify-content: flex-end;
     text-align: right;
+  }
+  table.responsive-table td[data-label="Nội dung"],
+  table.responsive-table td[data-label="Ghi chú"],
+  table.responsive-table td[data-label="Hợp đồng"],
+  table.responsive-table td[data-label="Tên hợp đồng"] {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 4px;
   }
   table.responsive-table td.td-actions {
     flex-direction: column;
