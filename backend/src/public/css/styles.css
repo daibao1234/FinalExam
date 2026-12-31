@@ -1900,10 +1900,11 @@ tbody tr:hover { background: #f6f9ff; }
 }
 
 .auth-slogan-pill {
-  display: inline-flex;
+  display: flex;
+  width: fit-content;
   align-items: center;
   gap: 7px;
-  margin-top: 22px;
+  margin-top: 20px;
   padding: 5px 12px;
   border-radius: 999px;
   background: rgba(45, 212, 191, 0.14);
@@ -2220,11 +2221,15 @@ tbody tr:hover { background: #f6f9ff; }
   color: var(--text-soft);
 }
 
-.auth-input {
-  padding: 11px 13px 11px 40px;
+.input.auth-input {
+  padding: 11px 13px 11px 42px;
   font-size: 14px;
   border-radius: 11px;
   background: var(--surface-subtle);
+}
+
+.input-icon-wrap.has-trail .input.auth-input {
+  padding-right: 44px;
 }
 
 .auth-input:focus {
@@ -2355,7 +2360,7 @@ tbody tr:hover { background: #f6f9ff; }
   .auth-grid-2 { grid-template-columns: 1fr; gap: 0; }
   .auth-panel { padding: 24px 18px; }
   .auth-title { font-size: 21px; }
-  .auth-input { font-size: 15.5px; min-height: 44px; }
+  .input.auth-input { font-size: 15.5px; min-height: 44px; padding-left: 42px; }
 }
 
 /* Info Grid & PWA Helpers */
