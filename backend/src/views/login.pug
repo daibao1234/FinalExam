@@ -5,7 +5,7 @@ html(lang="vi")
   head
     meta(charset="UTF-8")
     meta(name="viewport", content="width=device-width, initial-scale=1.0")
-    meta(name="theme-color", content="#1d4ed8")
+    meta(name="theme-color", content="#0f172a")
     link(rel="manifest", href="/manifest.webmanifest")
     link(rel="icon", type="image/svg+xml", href="/icons/favicon.svg")
     link(rel="icon", type="image/png", href="/icons/icon-192.png")
@@ -14,110 +14,230 @@ html(lang="vi")
     link(rel="preconnect", href="https://fonts.googleapis.com")
     link(rel="preconnect", href="https://fonts.gstatic.com", crossorigin)
     link(rel="stylesheet", href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap")
-    link(rel="stylesheet", href="/css/styles.css?v=4")
-  body
-    .login-page
-      .login-ambient.login-ambient-1
-      .login-ambient.login-ambient-2
-      .login-shell
-        .login-hero
-          .login-hero-top
+    link(rel="stylesheet", href="/css/styles.css?v=5")
+  body(data-initial-mode=initialMode || 'login')
+    .auth-page
+      .auth-orb.auth-orb-teal
+      .auth-orb.auth-orb-pink
+      .auth-orb.auth-orb-navy
+
+      .auth-shell
+        //- Left: Brand Showcase
+        section.auth-showcase
+          .auth-showcase-top
             +brandLogo('light', true)
-            h1 Quản lý hợp đồng gọn gàng, minh bạch và đúng hạn.
-            p.login-hero-desc Nền tảng tập trung giúp doanh nghiệp, nhân viên phụ trách và đối tác theo dõi trọn vòng đời hợp đồng trên một không gian làm việc thống nhất.
+            .auth-slogan-pill
+              span.auth-slogan-dot
+              span Enterprise Contract Management
+            h1.auth-hero-title Manage Contracts. Build Trust. Stay in Control.
+            p.auth-hero-desc Không gian quản lý hợp đồng tập trung, giúp khách hàng và doanh nghiệp theo dõi hồ sơ, tiến độ xử lý và các hoạt động hợp tác một cách minh bạch.
 
-          .login-preview-card(aria-hidden="true")
-            .lp-head
-              span.lp-code HD-2026-001
-              span.lp-badge Đang hiệu lực
-            .lp-title Hợp đồng cung cấp & bảo trì hệ thống
-            .lp-row
-              div
-                .lp-label Thời hạn còn lại
-                .lp-val 240 ngày
-              div
-                .lp-label Tiến độ bàn giao
-                .lp-val 2 / 2 mốc
-            .lp-bar
-              .lp-bar-fill
+          //- Animated Glass Contract & E-Signature Illustration
+          .auth-illustration(aria-hidden="true")
+            .auth-glass-card
+              .agc-top
+                span.agc-pill-code HD-2026-001
+                span.agc-pill-live
+                  span.agc-live-dot
+                  span Đã xác thực
+              .agc-title Hồ sơ hợp đồng & Chữ ký điện tử
+              .agc-doc-lines
+                .agc-line.w80
+                .agc-line.w60
+              .agc-bottom
+                .agc-sig-box
+                  svg(width="76", height="22", viewBox="0 0 90 26", fill="none")
+                    path(d="M4 19C12 7 20 5 24 14C28 22 36 19 42 11C47 5 54 15 62 14C70 13 78 9 86 11", stroke="#5EEAD4", stroke-width="2.2", stroke-linecap="round")
+                  span.agc-sig-label Chữ ký số hợp lệ
+                .agc-shield
+                  svg(width="18", height="18", viewBox="0 0 24 24", fill="none", stroke="#5EEAD4", stroke-width="2.2", stroke-linecap="round", stroke-linejoin="round")
+                    path(d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z")
+                    polyline(points="9 12 11 14 15 10")
+            .auth-float-badge.afb-1
+              span.afb-icon ✓
+              span Phê duyệt minh bạch
+            .auth-float-badge.afb-2
+              span.afb-icon 🔒
+              span Bảo mật đa tầng
 
-          ul.login-feature-list
+          ul.auth-highlights
             li
-              span.lf-dot
-              div
-                strong Kiểm soát toàn bộ vòng đời
-                span Theo dõi trạng thái hiệu lực, cảnh báo sắp hết hạn và lịch sử phiên bản.
+              span.ah-dot.teal
+              span Theo dõi trạng thái hiệu lực, phiên bản và ngày hết hạn tự động
             li
-              span.lf-dot
-              div
-                strong Phê duyệt tập trung
-                span Xử lý yêu cầu gia hạn, điều chỉnh và thanh lý hợp đồng nhanh chóng.
+              span.ah-dot.pink
+              span Khách hàng tự tra cứu hồ sơ, gửi yêu cầu và xác nhận bàn giao
             li
-              span.lf-dot
-              div
-                strong Nghiệm thu minh bạch
-                span Ghi nhận mốc bàn giao rõ ràng và xác nhận trực tiếp từ khách hàng.
+              span.ah-dot.blue
+              span Đồng bộ thời gian thực giữa Website, PWA và ứng dụng Android
 
-          .login-hero-foot Đồng bộ thời gian thực trên máy tính và thiết bị di động.
-
-        .login-form-wrap
-          .login-form-inner
-            .login-mobile-brand
+        //- Right: Authentication Panel (Sign In / Sign Up)
+        section.auth-panel
+          .auth-panel-inner
+            .auth-mobile-brand
               +brandLogo('dark', true)
 
-            h2.login-heading Đăng nhập
-            p.login-subheading Chào mừng bạn quay lại. Nhập thông tin tài khoản để truy cập hệ thống.
+            //- Smooth Tab Switcher
+            .auth-tabs(role="tablist", aria-label="Chuyển đổi đăng nhập và đăng ký")
+              #auth-tab-slider.auth-tab-slider
+              button#tab-signin.auth-tab.active(type="button", role="tab", aria-selected="true", data-mode="login") Sign In
+              button#tab-signup.auth-tab(type="button", role="tab", aria-selected="false", data-mode="register") Sign Up
 
-            #login-error.alert.alert-danger.hidden(role="alert")
+            //- Global Status Banners
+            #auth-success.alert.alert-success.hidden(role="status")
+            #auth-error.alert.alert-danger.hidden(role="alert")
 
-            form#login-form(novalidate)
-              .form-group.login-field
-                label(for="email") Email
-                .input-icon-wrap
-                  span.input-lead-icon
-                    svg(width="17", height="17", viewBox="0 0 24 24", fill="none", stroke="currentColor", stroke-width="2", stroke-linecap="round", stroke-linejoin="round")
-                      rect(x="2", y="4", width="20", height="16", rx="2")
-                      path(d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7")
-                  input#email.input.login-input(
-                    type="email",
-                    placeholder="tenban@congty.vn",
-                    required,
-                    autocomplete="username"
-                  )
+            //- PANEL 1: SIGN IN
+            #panel-login.auth-form-panel.active
+              .auth-head
+                h2.auth-title Đăng nhập tài khoản
+                p.auth-subtitle Nhập email và mật khẩu để truy cập không gian làm việc của bạn.
 
-              .form-group.login-field
-                label(for="password") Mật khẩu
-                .input-icon-wrap.has-trail
-                  span.input-lead-icon
-                    svg(width="17", height="17", viewBox="0 0 24 24", fill="none", stroke="currentColor", stroke-width="2", stroke-linecap="round", stroke-linejoin="round")
-                      rect(x="3", y="11", width="18", height="11", rx="2", ry="2")
-                      path(d="M7 11V7a5 5 0 0 1 10 0v4")
-                  input#password.input.login-input(
-                    type="password",
-                    placeholder="Nhập mật khẩu",
-                    required,
-                    autocomplete="current-password"
-                  )
-                  button#toggle-password.pw-toggle(type="button", aria-label="Hiện hoặc ẩn mật khẩu")
-                    svg(width="18", height="18", viewBox="0 0 24 24", fill="none", stroke="currentColor", stroke-width="2", stroke-linecap="round", stroke-linejoin="round")
-                      path(d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z")
-                      circle(cx="12", cy="12", r="3")
+              form#login-form(novalidate)
+                .form-group.auth-field
+                  label(for="login-email") Email *
+                  .input-icon-wrap
+                    span.input-lead-icon
+                      svg(width="17", height="17", viewBox="0 0 24 24", fill="none", stroke="currentColor", stroke-width="2", stroke-linecap="round", stroke-linejoin="round")
+                        rect(x="2", y="4", width="20", height="16", rx="2")
+                        path(d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7")
+                    input#login-email.input.auth-input(
+                      type="email",
+                      placeholder="tenban@congty.vn",
+                      required,
+                      autocomplete="username"
+                    )
+                  span#err-login-email.field-error
 
-              button#btn-login.btn.btn-primary.btn-block.login-submit(type="submit") Đăng nhập
+                .form-group.auth-field
+                  label(for="login-password") Mật khẩu *
+                  .input-icon-wrap.has-trail
+                    span.input-lead-icon
+                      svg(width="17", height="17", viewBox="0 0 24 24", fill="none", stroke="currentColor", stroke-width="2", stroke-linecap="round", stroke-linejoin="round")
+                        rect(x="3", y="11", width="18", height="11", rx="2", ry="2")
+                        path(d="M7 11V7a5 5 0 0 1 10 0v4")
+                    input#login-password.input.auth-input(
+                      type="password",
+                      placeholder="Nhập mật khẩu",
+                      required,
+                      autocomplete="current-password"
+                    )
+                    button.pw-toggle(type="button", data-toggle-pw="login-password", aria-label="Hiện hoặc ẩn mật khẩu")
+                      svg(width="18", height="18", viewBox="0 0 24 24", fill="none", stroke="currentColor", stroke-width="2", stroke-linecap="round", stroke-linejoin="round")
+                        path(d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z")
+                        circle(cx="12", cy="12", r="3")
+                  span#err-login-password.field-error
 
-            .login-divider
-              span hoặc
+                .auth-row-between
+                  label.remember-check
+                    input#login-remember(type="checkbox")
+                    span Ghi nhớ đăng nhập
+                  button.link-btn(type="button", data-switch-mode="register") Tạo tài khoản khách hàng →
 
-            button.btn.btn-block.btn-pwa-modern(type="button", data-pwa-install="true")
-              svg(width="16", height="16", viewBox="0 0 24 24", fill="none", stroke="currentColor", stroke-width="2.2", stroke-linecap="round", stroke-linejoin="round")
-                path(d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4")
-                polyline(points="7 10 12 15 17 10")
-                line(x1="12", y1="15", x2="12", y2="3")
-              span(data-pwa-label="true") Tải ứng dụng cho PC & Android
+                button#btn-login.btn.btn-auth-primary.btn-block(type="submit") Đăng nhập
 
-            p.login-copyright © 2026 Contract Desk · Bảo mật & đồng bộ thời gian thực
+              .login-divider
+                span hoặc
+
+              button.btn.btn-block.btn-pwa-modern(type="button", data-pwa-install="true")
+                svg(width="16", height="16", viewBox="0 0 24 24", fill="none", stroke="currentColor", stroke-width="2.2", stroke-linecap="round", stroke-linejoin="round")
+                  path(d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4")
+                  polyline(points="7 10 12 15 17 10")
+                  line(x1="12", y1="15", x2="12", y2="3")
+                span(data-pwa-label="true") Tải ứng dụng cho PC & Android
+
+            //- PANEL 2: SIGN UP (CUSTOMER ONLY)
+            #panel-register.auth-form-panel
+              .auth-head
+                .auth-customer-tag
+                  span.act-dot
+                  span Đăng ký dành riêng cho Khách hàng
+                h2.auth-title Tạo tài khoản mới
+                p.auth-subtitle Theo dõi hợp đồng, yêu cầu và tiến độ bàn giao trực tuyến.
+
+              form#register-form(novalidate)
+                .auth-grid-2
+                  .form-group.auth-field
+                    label(for="reg-name") Họ và tên *
+                    .input-icon-wrap
+                      span.input-lead-icon
+                        svg(width="16", height="16", viewBox="0 0 24 24", fill="none", stroke="currentColor", stroke-width="2", stroke-linecap="round", stroke-linejoin="round")
+                          path(d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2")
+                          circle(cx="12", cy="7", r="4")
+                      input#reg-name.input.auth-input(type="text", placeholder="Nguyễn Văn A", required, autocomplete="name")
+                    span#err-reg-name.field-error
+
+                  .form-group.auth-field
+                    label(for="reg-phone") Số điện thoại *
+                    .input-icon-wrap
+                      span.input-lead-icon
+                        svg(width="16", height="16", viewBox="0 0 24 24", fill="none", stroke="currentColor", stroke-width="2", stroke-linecap="round", stroke-linejoin="round")
+                          path(d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z")
+                      input#reg-phone.input.auth-input(type="tel", placeholder="0901234567", required, autocomplete="tel")
+                    span#err-reg-phone.field-error
+
+                .form-group.auth-field
+                  label(for="reg-email") Email *
+                  .input-icon-wrap
+                    span.input-lead-icon
+                      svg(width="16", height="16", viewBox="0 0 24 24", fill="none", stroke="currentColor", stroke-width="2", stroke-linecap="round", stroke-linejoin="round")
+                        rect(x="2", y="4", width="20", height="16", rx="2")
+                        path(d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7")
+                    input#reg-email.input.auth-input(type="email", placeholder="khachhang@doanhnghiep.vn", required, autocomplete="email")
+                  span#err-reg-email.field-error
+
+                .form-group.auth-field
+                  label(for="reg-company") Tên công ty
+                    span.label-opt  (không bắt buộc)
+                  .input-icon-wrap
+                    span.input-lead-icon
+                      svg(width="16", height="16", viewBox="0 0 24 24", fill="none", stroke="currentColor", stroke-width="2", stroke-linecap="round", stroke-linejoin="round")
+                        path(d="M3 21h18")
+                        path(d="M5 21V7l8-4v18")
+                        path(d="M19 21V11l-6-4")
+                    input#reg-company.input.auth-input(type="text", placeholder="Công ty TNHH...", autocomplete="organization")
+                  span#err-reg-company.field-error
+
+                .auth-grid-2
+                  .form-group.auth-field
+                    label(for="reg-password") Mật khẩu *
+                    .input-icon-wrap.has-trail
+                      span.input-lead-icon
+                        svg(width="16", height="16", viewBox="0 0 24 24", fill="none", stroke="currentColor", stroke-width="2", stroke-linecap="round", stroke-linejoin="round")
+                          rect(x="3", y="11", width="18", height="11", rx="2", ry="2")
+                          path(d="M7 11V7a5 5 0 0 1 10 0v4")
+                      input#reg-password.input.auth-input(type="password", placeholder="Tối thiểu 6 ký tự", required, autocomplete="new-password")
+                      button.pw-toggle(type="button", data-toggle-pw="reg-password", aria-label="Hiện hoặc ẩn mật khẩu")
+                        svg(width="17", height="17", viewBox="0 0 24 24", fill="none", stroke="currentColor", stroke-width="2", stroke-linecap="round", stroke-linejoin="round")
+                          path(d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z")
+                          circle(cx="12", cy="12", r="3")
+                    .pw-strength
+                      #pw-strength-bar.pw-strength-bar
+                    span#err-reg-password.field-error
+
+                  .form-group.auth-field
+                    label(for="reg-confirm") Xác nhận mật khẩu *
+                    .input-icon-wrap.has-trail
+                      span.input-lead-icon
+                        svg(width="16", height="16", viewBox="0 0 24 24", fill="none", stroke="currentColor", stroke-width="2", stroke-linecap="round", stroke-linejoin="round")
+                          path(d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z")
+                          polyline(points="9 12 11 14 15 10")
+                      input#reg-confirm.input.auth-input(type="password", placeholder="Nhập lại mật khẩu", required, autocomplete="new-password")
+                      button.pw-toggle(type="button", data-toggle-pw="reg-confirm", aria-label="Hiện hoặc ẩn mật khẩu xác nhận")
+                        svg(width="17", height="17", viewBox="0 0 24 24", fill="none", stroke="currentColor", stroke-width="2", stroke-linecap="round", stroke-linejoin="round")
+                          path(d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z")
+                          circle(cx="12", cy="12", r="3")
+                    span#err-reg-confirm.field-error
+
+                button#btn-register.btn.btn-auth-primary.btn-block(type="submit", style="margin-top:4px") Đăng ký tài khoản Khách hàng
+
+              p.auth-switch-foot
+                span Đã có tài khoản?
+                button.link-btn(type="button", data-switch-mode="login") Đăng nhập ngay
+
+            p.login-copyright © 2026 Contract Desk · Quản lý hợp đồng doanh nghiệp
 
     #toast-container.toast-container
-    script(src="/js/api.js?v=3")
-    script(src="/js/pwa.js?v=3")
-    script(src="/js/pages/login.js?v=3")
+    script(src="/js/api.js?v=5")
+    script(src="/js/pwa.js?v=5")
+    script(src="/js/pages/login.js?v=5")

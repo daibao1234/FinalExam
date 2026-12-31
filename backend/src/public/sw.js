@@ -1,7 +1,7 @@
-const CACHE_NAME = 'contract-desk-pwa-v4';
+const CACHE_NAME = 'contract-desk-pwa-v5';
 const STATIC_ASSETS = [
-  '/css/styles.css?v=4',
-  '/js/api.js?v=3',
+  '/css/styles.css?v=5',
+  '/js/api.js?v=5',
   '/js/draft.js?v=3',
   '/js/layout.js?v=3',
   '/js/pwa.js?v=3',

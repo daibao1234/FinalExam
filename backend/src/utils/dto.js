@@ -6,6 +6,8 @@ function toUserDTO(user) {
     name: obj.name,
     email: obj.email,
     role: obj.role,
+    phone: obj.phone || '',
+    companyName: obj.companyName || '',
     isActive: obj.isActive,
     createdAt: obj.createdAt,
     updatedAt: obj.updatedAt,

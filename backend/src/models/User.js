@@ -30,6 +30,18 @@ const userSchema = new mongoose.Schema(
       },
       required: [true, 'Vai trò là bắt buộc.'],
     },
+    phone: {
+      type: String,
+      default: '',
+      trim: true,
+      maxlength: [30, 'Số điện thoại không vượt quá 30 ký tự.'],
+    },
+    companyName: {
+      type: String,
+      default: '',
+      trim: true,
+      maxlength: [200, 'Tên công ty không vượt quá 200 ký tự.'],
+    },
     isActive: {
       type: Boolean,
       default: true,

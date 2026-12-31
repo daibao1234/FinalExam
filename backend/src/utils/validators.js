@@ -13,6 +13,12 @@ function isValidEmail(email) {
   return typeof email === 'string' && EMAIL_REGEX.test(email.trim());
 }
 
+function isValidPhone(phone) {
+  if (typeof phone !== 'string') return false;
+  const cleaned = phone.trim().replace(/[\s\-().]/g, '');
+  return /^\+?[0-9]{9,15}$/.test(cleaned);
+}
+
 function isValidHttpUrl(value) {
   if (!value || typeof value !== 'string') return false;
   try {
@@ -52,6 +58,7 @@ function escapeRegex(str) {
 module.exports = {
   assertValidObjectId,
   isValidEmail,
+  isValidPhone,
   isValidHttpUrl,
   parseDate,
   requireNonEmptyString,
