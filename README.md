@@ -1,6 +1,6 @@
 # Contract Desk – Hệ thống quản lý hợp đồng (Chủ đề 03)
 
-Hệ thống quản lý vòng đời hợp đồng theo mô hình **"Một sinh viên – Một hệ thống – Hai nền tảng"**, kết hợp **Website quản trị & RESTful API (NodeJS + Express + Pug + MongoDB Atlas)** và **Ứng dụng di động Android (React Native – Expo)** dùng chung một cơ sở dữ liệu tập trung.
+**Bài Kết Thúc Môn (KTM)** kết hợp hai học phần (**NodeJS Web** & **Lập trình di động Android**) theo mô hình **"Một sinh viên – Một hệ thống – Hai nền tảng"**: Website quản trị & RESTful API (NodeJS + Express + Pug + PWA + MongoDB Atlas) và Ứng dụng di động Android (React Native – Expo) dùng chung một cơ sở dữ liệu tập trung.
 
 ---
 
@@ -11,8 +11,8 @@ Hệ thống quản lý vòng đời hợp đồng theo mô hình **"Một sinh 
 | **Họ và tên** | `[Điền họ tên sinh viên]` |
 | **Lớp** | `[Điền lớp]` |
 | **MSSV** | `[Điền MSSV]` |
-| **Môn học kết hợp** | Môn NodeJS Web & Môn Lập trình di động Android |
-| **Giảng viên hướng dẫn** | `[Điền tên giảng viên]` |
+| **Môn học** | Bài Kết Thúc Môn (KTM): NodeJS Web & Lập trình di động Android |
+| **Giảng viên bộ môn** | `[Điền tên giảng viên]` |
 
 ---
 
@@ -24,7 +24,7 @@ Hệ thống quản lý vòng đời hợp đồng theo mô hình **"Một sinh 
 | **Website / API Deploy (HTTPS)** | [https://contract-desk-rc9f.onrender.com](https://contract-desk-rc9f.onrender.com) |
 | **Health Check API** | [https://contract-desk-rc9f.onrender.com/health](https://contract-desk-rc9f.onrender.com/health) |
 | **File cài đặt APK Android** | `[Dán link tải .apk từ EAS Build]` |
-| **Video Demo bảo vệ đồ án** | `[Dán link YouTube / Google Drive]` |
+| **Video Demo sản phẩm** | `[Dán link YouTube / Google Drive]` |
 | **Tài liệu phân tích & thiết kế** | [DOC.md](./DOC.md) |
 
 ---
@@ -81,7 +81,7 @@ FinalExam/
 | `customer1@partner.vn` | `123456` | `CUSTOMER` | Mobile App & `/my-contracts` | Hợp đồng của Đối tác 1 |
 | `customer2@partner.vn` | `123456` | `CUSTOMER` | Mobile App & `/my-contracts` | Hợp đồng của Đối tác 2 |
 
-> **Lưu ý:** Dữ liệu mẫu (`npm run seed`) được thiết kế idempotent, tạo sẵn 5 tài khoản trên, 2 đối tác, 4 hợp đồng đủ trạng thái (`DRAFT`, `PENDING_APPROVAL`, `ACTIVE`, `EXPIRING_SOON`), 2 yêu cầu `PENDING` và 2 nhật ký bàn giao.
+> **Lưu ý:** Script `npm run seed` được thiết kế idempotent, tạo sẵn 5 tài khoản demo chính ở trên (cùng 3 tài khoản mở rộng `staff3@contractdesk.vn`, `customer3@partner.vn`, `customer4@partner.vn`), 6 đối tác doanh nghiệp, 16 hợp đồng đủ 6 trạng thái (`DRAFT`, `PENDING_APPROVAL`, `ACTIVE`, `EXPIRING_SOON`, `EXPIRED`, `TERMINATED`) trải đều 6 tháng gần nhất, 8 yêu cầu thay đổi và 10 mốc bàn giao.
 
 ---
 
