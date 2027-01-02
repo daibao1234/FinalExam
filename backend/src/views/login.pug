@@ -14,7 +14,7 @@ html(lang="vi")
     link(rel="preconnect", href="https://fonts.googleapis.com")
     link(rel="preconnect", href="https://fonts.gstatic.com", crossorigin)
     link(rel="stylesheet", href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap")
-    link(rel="stylesheet", href="/css/styles.css?v=5")
+    link(rel="stylesheet", href="/css/styles.css?v=6")
   body(data-initial-mode=initialMode || 'login')
     .auth-page
       .auth-orb.auth-orb-teal
@@ -136,7 +136,7 @@ html(lang="vi")
 
                 button#btn-login.btn.btn-auth-primary.btn-block(type="submit") Đăng nhập
 
-              .login-divider
+              .login-divider(data-pwa-hide-installed="true")
                 span hoặc
 
               button.btn.btn-block.btn-pwa-modern(type="button", data-pwa-install="true")
@@ -235,9 +235,12 @@ html(lang="vi")
                 span Đã có tài khoản?
                 button.link-btn(type="button", data-switch-mode="login") Đăng nhập ngay
 
-            p.login-copyright © 2026 Contract Desk · Quản lý hợp đồng doanh nghiệp
+            p.login-copyright
+              | © 2026 Contract Desk · Quản lý hợp đồng doanh nghiệp
+              br
+              a.link-btn(href="/", style="display:inline-block;margin-top:6px;white-space:nowrap") ← Trang giới thiệu
 
     #toast-container.toast-container
     script(src="/js/api.js?v=5")
-    script(src="/js/pwa.js?v=5")
+    script(src="/js/pwa.js?v=6")
     script(src="/js/pages/login.js?v=5")

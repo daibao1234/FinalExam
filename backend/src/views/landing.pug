@@ -1,0 +1,424 @@
+include partials/logo
+
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    meta(name="theme-color", content="#070f20")
+    meta(name="description", content="Contract Desk – Hệ thống quản lý hợp đồng doanh nghiệp đa nền tảng Web, PWA & Android đồng bộ thời gian thực.")
+    link(rel="manifest", href="/manifest.webmanifest")
+    link(rel="icon", type="image/svg+xml", href="/icons/favicon.svg")
+    link(rel="icon", type="image/png", href="/icons/icon-192.png")
+    link(rel="apple-touch-icon", href="/icons/icon-192.png")
+    title= title || 'Contract Desk – Quản lý hợp đồng doanh nghiệp'
+    link(rel="preconnect", href="https://fonts.googleapis.com")
+    link(rel="preconnect", href="https://fonts.gstatic.com", crossorigin)
+    link(rel="stylesheet", href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap")
+    link(rel="stylesheet", href="/css/landing.css?v=2")
+  body.landing-body
+    //- Top scroll progress bar
+    #scroll-progress.scroll-progress(aria-hidden="true")
+
+    //- Page transition curtain when navigating to /login
+    #page-transition.page-transition(aria-hidden="true")
+
+    //- Floating Navbar (Seedcom-inspired)
+    header#landing-nav.l-nav
+      .l-container.l-nav-inner
+        a.l-logo(href="#trang-chu", aria-label="Contract Desk - Trang chủ")
+          +brandLogo('light', false)
+
+        nav.l-nav-links(aria-label="Điều hướng chính")
+          a.l-nav-link.is-active(href="#trang-chu", data-nav-section="trang-chu") Trang chủ
+          a.l-nav-link(href="#gioi-thieu", data-nav-section="gioi-thieu") Giới thiệu về chúng tôi
+          a.l-nav-link(href="#thong-tin", data-nav-section="thong-tin") Thông tin
+          button.l-nav-install(type="button", data-pwa-install="true", data-pwa-hide-installed="true")
+            svg(width="15", height="15", viewBox="0 0 24 24", fill="none", stroke="currentColor", stroke-width="2.2", stroke-linecap="round", stroke-linejoin="round")
+              path(d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4")
+              polyline(points="7 10 12 15 17 10")
+              line(x1="12", y1="15", x2="12", y2="3")
+            span(data-pwa-label="true") Tải app về
+          a.l-nav-login(href="/login", data-page-link="true") Đăng nhập
+
+        button#l-menu-btn.l-menu-btn(type="button", aria-label="Mở menu", aria-expanded="false", aria-controls="l-drawer")
+          span
+          span
+          span
+
+    //- Mobile Slide-in Drawer
+    #l-drawer-backdrop.l-drawer-backdrop
+    aside#l-drawer.l-drawer(aria-label="Menu di động")
+      .l-drawer-head
+        +brandLogo('light', false)
+        button#l-drawer-close.l-drawer-close(type="button", aria-label="Đóng menu") ×
+      nav.l-drawer-nav
+        a.l-drawer-link(href="#trang-chu", data-drawer-close="true") Trang chủ
+        a.l-drawer-link(href="#gioi-thieu", data-drawer-close="true") Giới thiệu về chúng tôi
+        a.l-drawer-link(href="#phan-he", data-drawer-close="true") Phân hệ & Tính năng
+        a.l-drawer-link(href="#thong-tin", data-drawer-close="true") Thông tin
+      .l-drawer-actions
+        button.l-btn.l-btn-outline-light.l-btn-block(type="button", data-pwa-install="true", data-pwa-hide-installed="true")
+          svg(width="16", height="16", viewBox="0 0 24 24", fill="none", stroke="currentColor", stroke-width="2.2", stroke-linecap="round", stroke-linejoin="round")
+            path(d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4")
+            polyline(points="7 10 12 15 17 10")
+            line(x1="12", y1="15", x2="12", y2="3")
+          span(data-pwa-label="true") Tải app về
+        a.l-btn.l-btn-mint.l-btn-block(href="/login", data-page-link="true") Đăng nhập
+
+    main
+      //- 1. FULL-BLEED EDITORIAL HERO
+      section#trang-chu.l-hero
+        .l-hero-media(aria-hidden="true")
+          .l-hero-bg#hero-parallax
+          .l-hero-overlay
+          .l-hero-orb.l-hero-orb-1
+          .l-hero-orb.l-hero-orb-2
+          .l-hero-grid-pattern
+
+        .l-container.l-hero-inner
+          .l-hero-content
+            .l-hero-badge.hero-anim(style="--d: 0.05s")
+              span.l-pulse-dot
+              span Nền tảng quản lý hợp đồng đa nền tảng
+
+            h1.l-hero-title
+              span.l-line-mask
+                span.l-line-inner(style="--d: 0.14s") Chúng tôi số hóa
+              span.l-line-mask
+                span.l-line-inner(style="--d: 0.26s") từ khởi tạo đến
+              span.l-line-mask
+                span.l-line-inner.l-text-mint(style="--d: 0.38s") hoàn tất hợp đồng.
+
+            p.l-hero-desc.hero-anim(style="--d: 0.48s")
+              | Contract Desk hợp nhất đối tác, phiên bản điều chỉnh, mốc bàn giao nghiệm thu và luồng phê duyệt giữa Website quản trị và ứng dụng di động Android trong thời gian thực.
+
+            .l-hero-cta.hero-anim(style="--d: 0.6s")
+              a.l-btn.l-btn-mint.l-btn-lg.l-magnetic(href="#gioi-thieu")
+                span.l-btn-shimmer(aria-hidden="true")
+                span Khám phá ngay
+                svg(width="16", height="16", viewBox="0 0 24 24", fill="none", stroke="currentColor", stroke-width="2.4", stroke-linecap="round", stroke-linejoin="round")
+                  line(x1="5", y1="12", x2="19", y2="12")
+                  polyline(points="12 5 19 12 12 19")
+              a.l-btn.l-btn-glass.l-btn-lg.l-magnetic(href="/login", data-page-link="true")
+                span Đăng nhập
+              button.l-hero-install-link(type="button", data-pwa-install="true", data-pwa-hide-installed="true")
+                svg(width="15", height="15", viewBox="0 0 24 24", fill="none", stroke="currentColor", stroke-width="2.2", stroke-linecap="round", stroke-linejoin="round")
+                  path(d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4")
+                  polyline(points="7 10 12 15 17 10")
+                  line(x1="12", y1="15", x2="12", y2="3")
+                span(data-pwa-label="true") Tải app về
+
+          //- Floating live preview widget (desktop)
+          .l-hero-visual.hero-anim(style="--d: 0.55s", aria-hidden="true")
+            .l-float-card.l-float-main
+              .l-fc-top
+                span.l-fc-pill.is-mint Đang hiệu lực · v2
+                span.l-fc-dot-row
+                  i
+                  i
+                  i
+              .l-fc-code HD-2026-0148
+              .l-fc-title Hợp đồng cung ứng dịch vụ SaaS
+              .l-fc-meta
+                span Đối tác: Sao Việt Corp
+                span.l-fc-val 1.250.000.000 ₫
+              .l-fc-progress
+                .l-fc-progress-bar
+              .l-fc-foot
+                span Tiến độ bàn giao: 4/5 mốc
+                span.l-text-mint 80%
+
+            .l-float-card.l-float-chip.l-float-chip-1
+              .l-chip-icon.is-mint
+                svg(width="16", height="16", viewBox="0 0 24 24", fill="none", stroke="currentColor", stroke-width="2.5", stroke-linecap="round", stroke-linejoin="round")
+                  polyline(points="20 6 9 17 4 12")
+              div
+                strong Đã phê duyệt gia hạn
+                span Vừa xong · Đồng bộ tức thì
+
+            .l-float-card.l-float-chip.l-float-chip-2
+              .l-chip-icon.is-blue
+                svg(width="16", height="16", viewBox="0 0 24 24", fill="none", stroke="currentColor", stroke-width="2.2", stroke-linecap="round", stroke-linejoin="round")
+                  rect(x="5", y="2", width="14", height="20", rx="2")
+                  line(x1="12", y1="18", x2="12.01", y2="18")
+              div
+                strong Web · PWA · Android
+                span 1 cơ sở dữ liệu tập trung
+
+        a.l-scroll-cue(href="#gioi-thieu", aria-label="Cuộn xuống xem giới thiệu")
+          span.l-scroll-text SCROLL
+          span.l-scroll-line
+            span.l-scroll-arrow
+
+      //- 2. GIỚI THIỆU VỀ CHÚNG TÔI (Crisp white editorial band)
+      section#gioi-thieu.l-section.l-section-white
+        .l-container
+          .l-about-grid
+            .l-about-copy
+              .l-eyebrow.reveal-up
+                span VỀ CONTRACT DESK
+                span.l-eyebrow-line
+              h2.l-heading.reveal-up(style="--rd: 0.08s")
+                | Một hệ thống thống nhất.
+                br
+                | Hai nền tảng liền mạch.
+              p.l-lead.reveal-up(style="--rd: 0.16s")
+                | Contract Desk được xây dựng nhằm giải quyết bài toán phân mảnh hồ sơ hợp đồng trong doanh nghiệp. Mọi dữ liệu từ bản nháp, phê duyệt, gia hạn cho đến nghiệm thu bàn giao đều được đồng bộ tức thì giữa Website quản trị và ứng dụng di động.
+              p.l-body.reveal-up(style="--rd: 0.22s")
+                | Dù bạn là Quản trị viên điều hành trên máy tính, Nhân viên phụ trách đối tác ngoài hiện trường hay Khách hàng theo dõi tiến độ hợp đồng trên điện thoại — mọi thao tác đều minh bạch, an toàn và có thể truy vết đầy đủ.
+
+              .l-pillars
+                .l-pillar.reveal-up(style="--rd: 0.26s")
+                  .l-pillar-num 01
+                  div
+                    h3 Phân quyền RBAC 3 vai trò
+                    p Tách bạch rõ phạm vi thao tác của Admin, Staff và Customer kèm kiểm tra sở hữu chống truy cập trái phép.
+                .l-pillar.reveal-up(style="--rd: 0.34s")
+                  .l-pillar-num 02
+                  div
+                    h3 Quản lý phiên bản & Lưu nháp
+                    p Tự động tăng phiên bản điều chỉnh, khóa trùng yêu cầu đang chờ duyệt và giữ nguyên bản nháp đang gõ theo tài khoản.
+                .l-pillar.reveal-up(style="--rd: 0.42s")
+                  .l-pillar-num 03
+                  div
+                    h3 Đồng bộ Web, PWA & Android
+                    p Một nguồn sự thật duy nhất trên MongoDB Atlas giúp cập nhật tức thời trên mọi thiết bị mọi lúc mọi nơi.
+
+            .l-about-media.reveal-clip
+              .l-media-frame
+                img(src="/images/about-team.jpg", alt="Đội ngũ doanh nghiệp rà soát hợp đồng số trên nền tảng Contract Desk", loading="lazy")
+              .l-media-badge.reveal-scale(style="--rd: 0.35s")
+                .l-media-badge-val 100%
+                .l-media-badge-txt Đồng bộ thời gian thực Web & Android
+
+      //- 3. PHÂN HỆ & TÍNH NĂNG (Seedcom-style horizontal filter tabs + showcase grid)
+      section#phan-he.l-section.l-section-white.l-section-showcase
+        .l-container
+          .l-showcase-head
+            div
+              .l-eyebrow.reveal-up
+                span HỆ SINH THÁI TÍNH NĂNG
+                span.l-eyebrow-line
+              h2.l-heading.reveal-up(style="--rd: 0.08s")
+                | Hãy cùng nhau làm nên
+                br
+                | quy trình khác biệt.
+
+            .l-tabs.reveal-up(role="tablist", aria-label="Lọc theo phân hệ", style="--rd: 0.14s")
+              button.l-tab.is-active(type="button", role="tab", aria-selected="true", data-filter="all") Tất cả
+              button.l-tab(type="button", role="tab", aria-selected="false", data-filter="admin") Quản trị Web
+              button.l-tab(type="button", role="tab", aria-selected="false", data-filter="staff") Nhân viên
+              button.l-tab(type="button", role="tab", aria-selected="false", data-filter="customer") Khách hàng
+              button.l-tab(type="button", role="tab", aria-selected="false", data-filter="security") Bảo mật & API
+              button.l-tab(type="button", role="tab", aria-selected="false", data-filter="mobile") PWA & Di động
+              span#l-tab-indicator.l-tab-indicator(aria-hidden="true")
+
+          .l-showcase-grid#showcase-grid
+            article.l-card.l-tilt.reveal-up(data-category="admin", style="--rd: 0.05s")
+              .l-card-glow(aria-hidden="true")
+              .l-card-media
+                img(src="/images/showcase-analytics.jpg", alt="Bảng điều khiển quản trị Admin Contract Desk", loading="lazy")
+                span.l-card-tag Quản trị Web
+              .l-card-body
+                h3 Dashboard & Phê duyệt cuối cùng
+                p Quản lý tập trung toàn bộ đối tác, tài khoản, chỉ số KPI theo tháng và quyết định phê duyệt yêu cầu gia hạn, điều chỉnh, thanh lý.
+
+            article.l-card.l-tilt.reveal-up(data-category="staff", style="--rd: 0.12s")
+              .l-card-glow(aria-hidden="true")
+              .l-card-media
+                img(src="/images/about-team.jpg", alt="Không gian làm việc của nhân viên phụ trách", loading="lazy")
+                span.l-card-tag Nhân viên
+              .l-card-body
+                h3 Soạn thảo, Trình duyệt & Bàn giao
+                p Quản lý danh mục đối tác được phân công, chỉnh sửa bản nháp, gửi trình duyệt và cập nhật tiến độ từng mốc bàn giao.
+
+            article.l-card.l-tilt.reveal-up(data-category="customer", style="--rd: 0.19s")
+              .l-card-glow(aria-hidden="true")
+              .l-card-media
+                img(src="/images/showcase-mobile.jpg", alt="Cổng theo dõi hợp đồng dành cho khách hàng", loading="lazy")
+                span.l-card-tag Khách hàng
+              .l-card-body
+                h3 Theo dõi & Xác nhận nghiệm thu
+                p Xem hợp đồng đứng tên mình, gửi yêu cầu gia hạn hoặc điều chỉnh trực tuyến và xác nhận đã nhận bàn giao ngay trên điện thoại.
+
+            article.l-card.l-tilt.reveal-up(data-category="staff security", style="--rd: 0.08s")
+              .l-card-glow(aria-hidden="true")
+              .l-card-media.l-card-art.l-art-navy
+                .l-art-ui
+                  .l-art-row
+                    span.l-art-chip v1 · Nháp
+                    span.l-art-arrow →
+                    span.l-art-chip.is-mint v2 · Hiệu lực
+                  .l-art-lines
+                    i
+                    i.short
+                    i.mid
+                  .l-art-badge
+                    span Tự động lưu nháp theo tài khoản
+                span.l-card-tag.is-dark Kiểm soát phiên bản
+              .l-card-body
+                h3 Lịch sử phiên bản & Lưu nháp tự động
+                p Mọi thay đổi đã duyệt đều tạo phiên bản rõ ràng, ngăn gửi trùng yêu cầu đang chờ và tự khôi phục nội dung form khi đăng nhập lại.
+
+            article.l-card.l-tilt.reveal-up(data-category="security", style="--rd: 0.15s")
+              .l-card-glow(aria-hidden="true")
+              .l-card-media.l-card-art.l-art-emerald
+                .l-art-shield
+                  svg(width="42", height="42", viewBox="0 0 24 24", fill="none", stroke="currentColor", stroke-width="1.8", stroke-linecap="round", stroke-linejoin="round")
+                    path(d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z")
+                    polyline(points="9 12 11 14 15 10")
+                .l-art-chips
+                  span JWT Bearer
+                  span RBAC
+                  span Anti-IDOR
+                span.l-card-tag.is-dark Bảo mật & API
+              .l-card-body
+                h3 RESTful API chuẩn & Bảo mật đa lớp
+                p Xác thực JWT an toàn, mã hóa mật khẩu bằng bcryptjs, phân tách quyền theo vai trò và chỉ mục ràng buộc ở tầng cơ sở dữ liệu.
+
+            article.l-card.l-tilt.reveal-up(data-category="mobile", style="--rd: 0.22s")
+              .l-card-glow(aria-hidden="true")
+              .l-card-media
+                img(src="/images/hero-office.jpg", alt="Trải nghiệm PWA và ứng dụng di động Android", loading="lazy")
+                span.l-card-tag PWA & Di động
+              .l-card-body
+                h3 Cài đặt như App độc lập
+                p Hoạt động mượt dưới dạng PWA trên PC/Android lẫn ứng dụng React Native. Nút tải tự động ẩn ngay khi bạn đã cài và mở app.
+
+      //- 4. QUY TRÌNH 4 BƯỚC (Animated timeline track)
+      section#quy-trinh.l-section.l-section-soft
+        .l-container
+          .l-section-center
+            .l-eyebrow.l-eyebrow-center.reveal-up
+              span.l-eyebrow-line
+              span QUY TRÌNH VẬN HÀNH
+              span.l-eyebrow-line
+            h2.l-heading.reveal-up(style="--rd: 0.08s") 4 bước khép kín, không gián đoạn
+
+          .l-timeline#workflow-timeline
+            .l-timeline-track(aria-hidden="true")
+              .l-timeline-fill#timeline-fill
+            .l-step.reveal-up(style="--rd: 0.06s")
+              .l-step-dot 01
+              h3 Soạn thảo & Lưu nháp
+              p Nhân viên tạo hợp đồng ở trạng thái nháp, tự động lưu tạm an toàn khi gián đoạn.
+            .l-step.reveal-up(style="--rd: 0.16s")
+              .l-step-dot 02
+              h3 Trình duyệt & Phê duyệt
+              p Gửi Admin xét duyệt nhanh chóng, chuyển sang trạng thái hiệu lực và ghi nhận phiên bản.
+            .l-step.reveal-up(style="--rd: 0.26s")
+              .l-step-dot 03
+              h3 Thực thi & Bàn giao
+              p Cập nhật mốc nghiệm thu theo thời gian thực để khách hàng xác nhận ngay trên app.
+            .l-step.reveal-up(style="--rd: 0.36s")
+              .l-step-dot 04
+              h3 Gia hạn & Thanh lý
+              p Tự cảnh báo sắp hết hạn, tiếp nhận yêu cầu gia hạn/điều chỉnh và khép vòng đời minh bạch.
+
+      //- 5. THÔNG TIN & SỐ LIỆU NỔI BẬT (Deep Navy Editorial Band)
+      section#thong-tin.l-section.l-section-navy
+        .l-container
+          .l-info-head
+            .l-eyebrow.l-eyebrow-light.reveal-up
+              span THÔNG TIN HỆ THỐNG
+              span.l-eyebrow-line
+            h2.l-heading.l-heading-light.reveal-up(style="--rd: 0.08s")
+              | Nền tảng vững chắc cho
+              br
+              | vận hành doanh nghiệp hiện đại.
+
+          .l-stats-grid
+            .l-stat.reveal-up(style="--rd: 0.05s")
+              .l-stat-val
+                span.l-counter(data-count-to="27") 0
+                span.l-stat-plus +
+              .l-stat-label API RESTful chuẩn hóa
+            .l-stat.reveal-up(style="--rd: 0.14s")
+              .l-stat-val
+                span.l-counter(data-count-to="6") 0
+              .l-stat-label Trạng thái vòng đời hợp đồng
+            .l-stat.reveal-up(style="--rd: 0.23s")
+              .l-stat-val
+                span.l-counter(data-count-to="3") 0
+              .l-stat-label Vai trò phân quyền RBAC
+            .l-stat.reveal-up(style="--rd: 0.32s")
+              .l-stat-val
+                span.l-counter(data-count-to="2") 0
+              .l-stat-label Nền tảng Web & Android đồng bộ
+
+          .l-info-cards
+            .l-info-card.reveal-up(style="--rd: 0.1s")
+              h3 Kiến trúc & Công nghệ
+              ul.l-spec-list
+                li
+                  span Backend & API
+                  strong NodeJS · Express · RESTful JSON
+                li
+                  span Cơ sở dữ liệu
+                  strong MongoDB Atlas (5 Collections)
+                li
+                  span Giao diện Web
+                  strong Pug MVC · Progressive Web App (PWA)
+                li
+                  span Ứng dụng di động
+                  strong React Native · Expo (Android)
+                li
+                  span Bảo mật
+                  strong JWT Bearer · bcryptjs · Anti-IDOR
+
+            .l-info-card.reveal-up(style="--rd: 0.2s")
+              h3 Thông tin liên hệ & Hỗ trợ
+              ul.l-spec-list
+                li
+                  span Email hỗ trợ
+                  strong support@contractdesk.vn
+                li
+                  span Đường dây nóng
+                  strong 1900 6868
+                li
+                  span Thời gian làm việc
+                  strong Thứ 2 – Thứ 6 · 08:00 – 17:30
+                li
+                  span Văn phòng
+                  strong TP. Hồ Chí Minh, Việt Nam
+                li
+                  span Trạng thái dịch vụ
+                  strong.l-text-mint Hoạt động ổn định 24/7
+
+      //- 6. FINAL CTA
+      section.l-cta
+        .l-cta-glow(aria-hidden="true")
+        .l-container.l-cta-inner.reveal-up
+          h2.l-cta-title Sẵn sàng trải nghiệm Contract Desk?
+          p.l-cta-sub Đăng nhập để bắt đầu quản lý hợp đồng ngay, hoặc cài ứng dụng PWA lên thiết bị của bạn để truy cập tức thì.
+          .l-cta-actions
+            a.l-btn.l-btn-mint.l-btn-lg.l-magnetic(href="/login", data-page-link="true")
+              span.l-btn-shimmer(aria-hidden="true")
+              span Đăng nhập vào ứng dụng
+            button.l-btn.l-btn-outline-light.l-btn-lg.l-magnetic(type="button", data-pwa-install="true", data-pwa-hide-installed="true")
+              svg(width="16", height="16", viewBox="0 0 24 24", fill="none", stroke="currentColor", stroke-width="2.2", stroke-linecap="round", stroke-linejoin="round")
+                path(d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4")
+                polyline(points="7 10 12 15 17 10")
+                line(x1="12", y1="15", x2="12", y2="3")
+              span(data-pwa-label="true") Tải app về
+
+    //- FOOTER
+    footer.l-footer
+      .l-container.l-footer-inner
+        .l-footer-brand
+          +brandLogo('light', false)
+          p Giải pháp quản lý hợp đồng doanh nghiệp tập trung, minh bạch và đồng bộ trên mọi nền tảng.
+        .l-footer-links
+          a(href="#trang-chu") Trang chủ
+          a(href="#gioi-thieu") Giới thiệu về chúng tôi
+          a(href="#phan-he") Phân hệ
+          a(href="#thong-tin") Thông tin
+          a(href="/login", data-page-link="true") Đăng nhập
+      .l-container.l-footer-bottom
+        span © 2026 Contract Desk · Quản lý hợp đồng doanh nghiệp.
+        span Thiết kế & vận hành trên nền tảng Web, PWA & Android.
+
+    #toast-container.toast-container
+    script(src="/js/pwa.js?v=6")
+    script(src="/js/pages/landing.js?v=1")

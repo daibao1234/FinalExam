@@ -8,6 +8,7 @@ async function startServer() {
 
   app.listen(env.port, () => {
     console.log(`[SERVER] Contract Desk running on http://localhost:${env.port} (${env.nodeEnv})`);
+    console.log(`[SERVER] Landing Page:  http://localhost:${env.port}/`);
     console.log(`[SERVER] Website Login: http://localhost:${env.port}/login`);
     console.log(`[SERVER] Health check:  http://localhost:${env.port}/health`);
   });

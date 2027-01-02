@@ -2,8 +2,12 @@ const express = require('express');
 
 const router = express.Router();
 
-// Các view Pug đầy đủ sẽ được gắn ở Giai đoạn 3
-router.get('/', (_req, res) => res.redirect('/login'));
+// Trang giới thiệu sản phẩm (mặc định khi truy cập /)
+router.get('/', (_req, res) => {
+  res.render('landing', {
+    title: 'Contract Desk – Hệ thống quản lý hợp đồng doanh nghiệp',
+  });
+});
 
 const pages = [
   { path: '/login', view: 'login', title: 'Đăng nhập – Contract Desk', pageTitle: 'Đăng nhập', initialMode: 'login' },

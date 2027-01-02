@@ -21,9 +21,31 @@
 | Hạng mục | Liên kết |
 |---|---|
 | **GitHub Repository** | [github.com/daibao1234/FinalExam](https://github.com/daibao1234/FinalExam) |
-| **Website / API Deploy (HTTPS)** | [https://contract-desk-rc9f.onrender.com](https://contract-desk-rc9f.onrender.com) |
+| **Trang giới thiệu (HTTPS)** | [https://contract-desk-rc9f.onrender.com](https://contract-desk-rc9f.onrender.com) |
+| **Đăng nhập Website / PWA** | [https://contract-desk-rc9f.onrender.com/login](https://contract-desk-rc9f.onrender.com/login) |
 | **Health Check API** | [https://contract-desk-rc9f.onrender.com/health](https://contract-desk-rc9f.onrender.com/health) |
 | **Tài liệu phân tích & thiết kế** | [DOC.md](./DOC.md) |
+
+---
+
+## Hình ảnh giao diện
+
+### 1. Trang giới thiệu – Hero & điều hướng nổi
+![Trang giới thiệu Contract Desk - Hero](./docs/screenshots/landing-hero.png)
+
+### 2. Mục Giới thiệu về chúng tôi & 3 trụ cột cốt lõi
+![Giới thiệu về chúng tôi](./docs/screenshots/landing-about.png)
+
+### 3. Hệ sinh thái tính năng & bộ lọc theo phân hệ
+![Hệ sinh thái tính năng](./docs/screenshots/landing-features.png)
+
+### 4. Lưới chi tiết các phân hệ (Web, PWA & Mobile)
+![Lưới tính năng Contract Desk](./docs/screenshots/landing-showcase.png)
+
+### 5. Khu vực kêu gọi hành động (CTA) & Footer
+![CTA và Footer Contract Desk](./docs/screenshots/landing-footer.png)
+
+> **Tính năng PWA nổi bật:** Nút **Tải App (PWA)** chỉ hiển thị khi mở trên trình duyệt web (chưa cài đặt) và **tự động ẩn hoàn toàn** cùng thanh phân cách ngay sau khi cài đặt hoặc khi mở ứng dụng từ biểu tượng app trên Android / iOS / PC.
 
 ---
 
@@ -59,9 +81,10 @@ flowchart LR
 
 ```text
 FinalExam/
-├── backend/       # NodeJS + Express + MongoDB Atlas + Website Pug (MVC)
+├── backend/       # NodeJS + Express + MongoDB Atlas + Website Pug (MVC + Landing Page + PWA)
 ├── mobile/        # Ứng dụng di động React Native (Expo) -> Build APK Android
 ├── postman/       # Bộ kiểm thử tự động Postman Collection v2.1 + Environment
+├── docs/          # Ảnh chụp màn hình giao diện minh họa cho README
 ├── DOC.md         # Tài liệu phân tích & thiết kế đầy đủ 9 mục
 ├── README.md      # Hướng dẫn cài đặt, deploy HTTPS, APK & bảng tài khoản demo
 └── .gitignore
@@ -102,6 +125,7 @@ npm run seed    # Khởi tạo dữ liệu mẫu idempotent
 npm run dev     # Chạy chế độ phát triển (http://localhost:3000)
 # hoặc npm start để chạy production
 ```
+- Trang giới thiệu: `http://localhost:3000/`
 - Website đăng nhập: `http://localhost:3000/login`
 - Kiểm tra kết nối API & DB: `http://localhost:3000/health`
 

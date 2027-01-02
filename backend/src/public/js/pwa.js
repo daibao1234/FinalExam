@@ -1,10 +1,65 @@
 (function () {
+  const INSTALLED_STORAGE_KEY = 'cd_pwa_installed';
+  const DISPLAY_MODE_QUERIES = [
+    '(display-mode: standalone)',
+    '(display-mode: fullscreen)',
+    '(display-mode: minimal-ui)',
+    '(display-mode: window-controls-overlay)',
+  ];
+
   let deferredPrompt = null;
+  let installedByEvent = false;
+  let relatedAppInstalled = false;
 
   function isStandaloneMode() {
+    const matchedDisplayMode = DISPLAY_MODE_QUERIES.some((query) => {
+      try {
+        return window.matchMedia(query).matches;
+      } catch {
+        return false;
+      }
+    });
+
+    const iosStandalone = window.navigator.standalone === true;
+    const androidAppReferrer =
+      typeof document.referrer === 'string' &&
+      document.referrer.startsWith('android-app://');
+    const inReactNativeWebView = Boolean(window.ReactNativeWebView);
+
     return (
-      window.matchMedia('(display-mode: standalone)').matches ||
-      window.navigator.standalone === true
+      matchedDisplayMode ||
+      iosStandalone ||
+      androidAppReferrer ||
+      inReactNativeWebView
+    );
+  }
+
+  function readInstalledFlag() {
+    try {
+      return window.localStorage.getItem(INSTALLED_STORAGE_KEY) === '1';
+    } catch {
+      return false;
+    }
+  }
+
+  function writeInstalledFlag(installed) {
+    try {
+      if (installed) {
+        window.localStorage.setItem(INSTALLED_STORAGE_KEY, '1');
+      } else {
+        window.localStorage.removeItem(INSTALLED_STORAGE_KEY);
+      }
+    } catch {
+      // Bỏ qua nếu trình duyệt chặn localStorage
+    }
+  }
+
+  function shouldHideInstallUI() {
+    return (
+      isStandaloneMode() ||
+      installedByEvent ||
+      relatedAppInstalled ||
+      readInstalledFlag()
     );
   }
 
@@ -12,10 +67,16 @@
     return document.querySelectorAll('[data-pwa-install]');
   }
 
+  function getInstallWrappers() {
+    return document.querySelectorAll('[data-pwa-hide-installed]');
+  }
+
   function updateButtonsState() {
-    const installed = isStandaloneMode();
+    const hideUI = shouldHideInstallUI();
+    document.documentElement.classList.toggle('pwa-installed', hideUI);
+
     getInstallButtons().forEach((btn) => {
-      if (installed) {
+      if (hideUI) {
         btn.classList.add('hidden');
       } else {
         btn.classList.remove('hidden');
@@ -25,6 +86,28 @@
         }
       }
     });
+
+    getInstallWrappers().forEach((el) => {
+      el.classList.toggle('hidden', hideUI);
+    });
+  }
+
+  function checkRelatedInstalledApps() {
+    if (typeof window.navigator.getInstalledRelatedApps !== 'function') {
+      return;
+    }
+    window.navigator
+      .getInstalledRelatedApps()
+      .then((apps) => {
+        if (Array.isArray(apps) && apps.length > 0) {
+          relatedAppInstalled = true;
+          writeInstalledFlag(true);
+          updateButtonsState();
+        }
+      })
+      .catch(() => {
+        // Không ảnh hưởng luồng chính nếu API không khả dụng
+      });
   }
 
   function ensureHelpModal() {
@@ -73,7 +156,8 @@
   }
 
   async function handleInstallClick() {
-    if (isStandaloneMode()) {
+    if (shouldHideInstallUI()) {
+      updateButtonsState();
       if (window.CD?.showToast) {
         CD.showToast('Ứng dụng đã được cài đặt trên thiết bị này.', 'info');
       }
@@ -85,6 +169,9 @@
         deferredPrompt.prompt();
         const choice = await deferredPrompt.userChoice;
         if (choice.outcome === 'accepted') {
+          installedByEvent = true;
+          writeInstalledFlag(true);
+          updateButtonsState();
           if (window.CD?.showToast) {
             CD.showToast('Đang cài đặt Contract Desk lên thiết bị...', 'success');
           }
@@ -111,29 +198,56 @@
     });
   }
 
+  // Nếu trình duyệt phát sự kiện beforeinstallprompt thì chắc chắn app CHƯA được cài
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredPrompt = e;
+    if (!isStandaloneMode()) {
+      installedByEvent = false;
+      relatedAppInstalled = false;
+      writeInstalledFlag(false);
+    }
     updateButtonsState();
   });
 
   window.addEventListener('appinstalled', () => {
     deferredPrompt = null;
+    installedByEvent = true;
+    writeInstalledFlag(true);
     updateButtonsState();
     if (window.CD?.showToast) {
       CD.showToast('Đã cài đặt Contract Desk thành công!', 'success');
     }
   });
 
+  // Theo dõi thay đổi chế độ hiển thị (standalone/fullscreen/...) theo thời gian thực
+  DISPLAY_MODE_QUERIES.forEach((query) => {
+    try {
+      const mql = window.matchMedia(query);
+      if (typeof mql.addEventListener === 'function') {
+        mql.addEventListener('change', updateButtonsState);
+      } else if (typeof mql.addListener === 'function') {
+        mql.addListener(updateButtonsState);
+      }
+    } catch {
+      // Bỏ qua nếu trình duyệt không hỗ trợ
+    }
+  });
+
+  // Cập nhật ngay cả trước DOMContentLoaded để tránh nhấp nháy nút tải trên app đã cài
+  updateButtonsState();
+
   document.addEventListener('DOMContentLoaded', () => {
     getInstallButtons().forEach((btn) => {
       btn.addEventListener('click', handleInstallClick);
     });
     updateButtonsState();
+    checkRelatedInstalledApps();
   });
 
   window.CDPWA = {
     install: handleInstallClick,
-    isInstalled: isStandaloneMode,
+    isInstalled: shouldHideInstallUI,
+    isStandalone: isStandaloneMode,
   };
 })();

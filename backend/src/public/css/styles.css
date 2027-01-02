@@ -2390,6 +2390,22 @@ tbody tr:hover { background: #f6f9ff; }
   gap: 4px;
 }
 
+/* Ẩn nút tải app PWA ngay lập tức khi mở ở chế độ ứng dụng đã cài (Android / iOS / PC) */
+@media (display-mode: standalone),
+       (display-mode: fullscreen),
+       (display-mode: minimal-ui),
+       (display-mode: window-controls-overlay) {
+  [data-pwa-install],
+  [data-pwa-hide-installed] {
+    display: none !important;
+  }
+}
+
+html.pwa-installed [data-pwa-install],
+html.pwa-installed [data-pwa-hide-installed] {
+  display: none !important;
+}
+
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
